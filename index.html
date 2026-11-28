@@ -4,189 +4,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TimeTravel AI | Historical Evidence Explorer</title>
-<meta name="description" content="Travel through history with AI-powered historical research and evidence exploration.">
+<title>TimeTravel AI | Explore. Learn. Discover.</title>
+<meta name="description" content="Explore history, learn new subjects and discover knowledge with Zayra AI.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --bg:#080d19;
   --panel:#111a2b;
   --panel2:#152238;
   --cyan:#51e5ef;
   --purple:#a78bfa;
+  --gold:#e7bb70;
   --text:#edf5ff;
   --muted:#91a2ba;
   --border:rgba(145,162,186,.17);
+  --green:#4ade80;
+  --red:#fb7185;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
   background:
-    radial-gradient(ellipse at 15% 10%,rgba(81,229,239,.10),transparent 35%),
-    radial-gradient(ellipse at 85% 20%,rgba(167,139,250,.12),transparent 35%),
+    radial-gradient(ellipse at 12% 5%,#51e5ef13,transparent 35%),
+    radial-gradient(ellipse at 90% 15%,#a78bfa13,transparent 35%),
     var(--bg);
   color:var(--text);
   font-family:'DM Sans',sans-serif;
   min-height:100vh;
 }
 body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
   background-image:radial-gradient(#91a2ba 1px,transparent 1px);
-  background-size:35px 35px;
+  background-size:35px 35px;z-index:0
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 header{
-  position:relative;z-index:2;
+  position:sticky;top:0;z-index:20;
   display:flex;align-items:center;justify-content:space-between;
-  padding:22px 7%;border-bottom:1px solid var(--border);
-  background:rgba(8,13,25,.8);backdrop-filter:blur(15px);
+  gap:15px;padding:15px 5%;
+  border-bottom:1px solid var(--border);
+  background:#080d19eF;backdrop-filter:blur(18px)
 }
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
 .logo{
-  width:43px;height:43px;border-radius:14px;
-  display:grid;place-items:center;font-size:23px;
+  width:42px;height:42px;border-radius:13px;
+  display:grid;place-items:center;font-size:22px;
   background:linear-gradient(135deg,var(--cyan),var(--purple));
-  color:#08101d;box-shadow:0 0 25px #51e5ef35;
+  color:#08101d;box-shadow:0 0 25px #51e5ef35
 }
-.brand h1{font:700 19px 'Space Grotesk';letter-spacing:1px}
-.brand p{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-.status{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.brand h1{font:700 17px 'Space Grotesk';letter-spacing:1px}
+.brand p{font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-top:3px}
+.status{font-size:11px;color:var(--muted);display:flex;gap:8px;align-items:center}
 .dot{height:8px;width:8px;border-radius:50%;background:#f5b942}
-.dot.online{background:#4ade80;box-shadow:0 0 10px #4ade80}
-main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:55px 22px 80px}
-.hero{text-align:center;margin-bottom:38px}
+.dot.online{background:var(--green);box-shadow:0 0 10px var(--green)}
+nav{
+  position:relative;z-index:3;
+  display:flex;gap:7px;justify-content:center;flex-wrap:wrap;
+  padding:13px 4%;border-bottom:1px solid var(--border);
+  background:#0b1220d9
+}
+.nav-btn{
+  background:transparent;border:1px solid transparent;
+  color:var(--muted);padding:9px 13px;border-radius:10px;
+  font-size:12px;transition:.2s
+}
+.nav-btn:hover,.nav-btn.active{
+  color:var(--cyan);border-color:#51e5ef44;background:#51e5ef0c
+}
+main{position:relative;z-index:1;max-width:1120px;margin:auto;padding:38px 20px 75px}
+.page{display:none;animation:appear .35s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero{text-align:center;margin:20px auto 35px;max-width:780px}
 .tag{
   display:inline-block;padding:7px 14px;border:1px solid #51e5ef55;
-  color:var(--cyan);border-radius:30px;font-size:11px;
-  letter-spacing:2px;margin-bottom:20px;background:#51e5ef0c
+  color:var(--cyan);border-radius:30px;font-size:10px;
+  letter-spacing:2px;margin-bottom:18px;background:#51e5ef0c
 }
 .hero h2{
-  font:700 clamp(34px,6vw,57px) 'Space Grotesk';
+  font:700 clamp(34px,6vw,58px) 'Space Grotesk';
   line-height:1.12;margin-bottom:15px;
   background:linear-gradient(90deg,#fff,var(--cyan),var(--purple));
   -webkit-background-clip:text;color:transparent
 }
-.hero p{color:var(--muted);font-size:15px;line-height:1.7;max-width:650px;margin:auto}
+.hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:660px;margin:auto}
+.section-heading{margin:10px 0 20px}
+.section-heading h2{font:700 27px 'Space Grotesk';margin-bottom:7px}
+.section-heading p{color:var(--muted);font-size:13px;line-height:1.7}
 .panel{
   background:linear-gradient(145deg,#111b2d,#0e1727);
-  border:1px solid var(--border);border-radius:22px;
-  padding:27px;margin-bottom:22px;
-  box-shadow:0 18px 55px #0003
+  border:1px solid var(--border);border-radius:20px;
+  padding:25px;margin-bottom:19px;
+  box-shadow:0 18px 55px #0002
 }
-.panel-title{font:600 17px 'Space Grotesk';margin-bottom:17px}
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:9px}
+.panel-title{font:600 17px 'Space Grotesk';margin-bottom:16px}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
 input,select,textarea{
   width:100%;background:#080f1e;border:1px solid var(--border);
-  border-radius:12px;color:var(--text);padding:15px;
-  font:14px 'DM Sans';outline:none;transition:.2s
+  border-radius:11px;color:var(--text);padding:14px;
+  font:13px 'DM Sans';outline:none;transition:.2s
 }
-input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #51e5ef15}
-.controls{display:grid;grid-template-columns:1fr 175px;gap:14px}
-.examples{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
-.chip{
-  border:1px solid var(--border);background:#ffffff08;color:#b9c8dc;
-  border-radius:30px;padding:8px 12px;font-size:11px;cursor:pointer;
-  transition:.2s
+input:focus,select:focus,textarea:focus{
+  border-color:var(--cyan);box-shadow:0 0 0 3px #51e5ef15
 }
-.chip:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+textarea{resize:vertical;min-height:115px;line-height:1.7}
+select option{background:#111a2b}
+.controls{display:grid;grid-template-columns:1fr 180px;gap:13px}
 .primary{
-  border:0;border-radius:12px;padding:15px 22px;
-  color:#07111e;font:700 14px 'Space Grotesk';cursor:pointer;
+  border:0;border-radius:11px;padding:13px 19px;
+  color:#07111e;font:700 13px 'Space Grotesk';
   background:linear-gradient(100deg,var(--cyan),#9cafff);
-  box-shadow:0 7px 25px #51e5ef25;transition:.2s
+  box-shadow:0 7px 25px #51e5ef20;transition:.2s
 }
-.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px #51e5ef40}
+.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px #51e5ef35}
 .primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.investigate-btn{width:100%;margin-top:20px}
-.progress-wrap{display:none;margin-top:25px}
-.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}
-.progress-track{height:6px;background:#ffffff12;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .5s}
-.steps{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
-.step{font-size:10px;color:#667991}
-.step.active{color:var(--cyan)}
-#results{display:none;animation:appear .5s ease}
-@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-.result-heading{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.result-heading h3{font:600 22px 'Space Grotesk'}
-.pill{font-size:11px;color:var(--cyan);border:1px solid #51e5ef44;padding:7px 11px;border-radius:30px}
-.story{
-  white-space:pre-wrap;line-height:1.9;color:#dce7f5;
-  font-size:14px;overflow-wrap:anywhere
-}
-.story h3{color:var(--cyan)}
-.story-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .secondary{
-  padding:11px 16px;border-radius:10px;background:#ffffff09;
-  border:1px solid var(--border);color:var(--text);cursor:pointer;
-  font:500 12px 'DM Sans'
+  padding:11px 15px;border-radius:10px;background:#ffffff09;
+  border:1px solid var(--border);color:var(--text);font-size:12px
 }
 .secondary:hover{border-color:var(--cyan);color:var(--cyan)}
+.full{width:100%;margin-top:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.chip{
+  border:1px solid var(--border);background:#ffffff08;color:#b9c8dc;
+  border-radius:30px;padding:8px 12px;font-size:11px;transition:.2s
+}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px
+}
+.feature{
+  text-align:left;padding:19px;border:1px solid var(--border);
+  border-radius:15px;background:#ffffff06;color:var(--text);
+  transition:.2s;min-height:130px
+}
+.feature:hover{transform:translateY(-3px);border-color:#51e5ef77;background:#51e5ef09}
+.feature .emoji{font-size:24px;margin-bottom:13px}
+.feature strong{display:block;font:600 14px 'Space Grotesk';margin-bottom:6px}
+.feature small{color:var(--muted);font-size:11px;line-height:1.6}
+.progress-wrap{display:none;margin-top:22px}
+.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:9px}
+.progress-track{height:6px;background:#ffffff12;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .4s}
+.steps{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.step{font-size:10px;color:#667991}
+.step.active{color:var(--cyan)}
+#results{display:none;animation:appear .4s ease}
+.result-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.result-heading h3{font:600 21px 'Space Grotesk'}
+.pill{font-size:10px;color:var(--cyan);border:1px solid #51e5ef44;padding:7px 10px;border-radius:30px}
+.output{
+  white-space:pre-wrap;line-height:1.9;color:#dce7f5;
+  font-size:13px;overflow-wrap:anywhere;min-height:30px
+}
+.output h3{color:var(--cyan)}
+.output-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
 .fact-box{
   border:1px solid #a78bfa55;background:#a78bfa0c;
-  padding:20px;border-radius:15px;margin-top:20px
+  padding:17px;border-radius:14px;margin-top:19px
 }
-.fact-box h4{color:var(--purple);font:600 14px 'Space Grotesk';margin-bottom:9px}
-.fact-box p{font-size:13px;color:#d4dced;line-height:1.7}
-.sources{display:grid;gap:10px;margin-top:15px}
+.fact-box h4{color:var(--purple);font:600 13px 'Space Grotesk';margin-bottom:8px}
+.fact-box p{font-size:12px;color:#d4dced;line-height:1.7}
+.sources{display:grid;gap:9px;margin-top:14px}
 .source{
   display:block;text-decoration:none;color:var(--text);
   border:1px solid var(--border);background:#ffffff06;
-  padding:14px;border-radius:12px;transition:.2s
+  padding:13px;border-radius:11px
 }
-.source:hover{border-color:var(--cyan);background:#51e5ef09}
-.source strong{font-size:13px;display:block;margin-bottom:5px}
-.source small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-.source p{font-size:12px;color:#aebdd0;margin-top:7px;line-height:1.5}
-.chat-area{margin-top:20px}
-.chat-area textarea{min-height:85px;resize:vertical;margin-bottom:12px}
-.chat-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#chatResponse{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#51e5ef09;border:1px solid #51e5ef30;line-height:1.8;font-size:13px;white-space:pre-wrap}
-.error{
-  display:none;margin-top:18px;padding:15px;border-radius:12px;
+.source strong{font-size:12px;display:block;margin-bottom:5px}
+.source small{font-size:10px;color:var(--cyan);overflow-wrap:anywhere}
+.source p{font-size:11px;color:#aebdd0;margin-top:7px;line-height:1.5}
+.error,.notice{
+  display:none;margin-top:15px;padding:13px;border-radius:11px;
   background:#ef444415;border:1px solid #ef444455;color:#ffb5b5;
-  font-size:13px;line-height:1.6
+  font-size:12px;line-height:1.6
 }
-footer{text-align:center;padding:25px;color:#687990;font-size:11px;border-top:1px solid var(--border)}
+.notice{background:#51e5ef0c;border-color:#51e5ef35;color:#a9eaf0}
+.chat-response{
+  display:none;margin-top:17px;padding:18px;border-radius:13px;
+  background:#51e5ef09;border:1px solid #51e5ef30;
+  line-height:1.8;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-grid .wide{grid-column:1/-1}
+.mode-description{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 17px}
+.empty-state{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+footer{
+  text-align:center;padding:23px;color:#687990;font-size:10px;
+  border-top:1px solid var(--border);position:relative;z-index:1
+}
 footer span{color:var(--cyan)}
-@media(max-width:650px){
- header{padding:16px 5%}.brand h1{font-size:15px}.brand p{font-size:8px}
- main{padding:38px 15px 60px}.panel{padding:20px}
- .controls{grid-template-columns:1fr}.hero h2{font-size:37px}
- .status{font-size:10px}
+.hidden{display:none!important}
+@media(max-width:760px){
+  header{padding:13px 4%}
+  nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+  .nav-btn{white-space:nowrap}
+  main{padding:28px 14px 55px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .brand h1{font-size:14px}.brand p{font-size:8px}
+  .status{font-size:9px}
+  .controls,.form-grid{grid-template-columns:1fr}
+  .form-grid .wide{grid-column:auto}
+  .panel{padding:18px}
+  .hero h2{font-size:37px}
+  .grid{grid-template-columns:1fr 1fr;gap:9px}
+  .feature{padding:14px;min-height:120px}
+  .feature strong{font-size:12px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="brand">
     <div class="logo">⌛</div>
     <div>
       <h1>TIME TRAVEL AI</h1>
-      <p>HISTORICAL EVIDENCE EXPLORER</p>
+      <p>EXPLORE · LEARN · DISCOVER</p>
     </div>
   </div>
-  <div class="status"><span class="dot" id="healthDot"></span><span id="healthText">Connecting to AI...</span></div>
+  <div class="status">
+    <span class="dot" id="healthDot"></span>
+    <span id="healthText">Connecting...</span>
+  </div>
 </header>
 
+<nav>
+  <button class="nav-btn active" data-page="home">⌛ Time Machine</button>
+  <button class="nav-btn" data-page="history">🌍 History Explorer</button>
+  <button class="nav-btn" data-page="study">📚 Study Room</button>
+  <button class="nav-btn" data-page="notes">📝 Notes Studio</button>
+  <button class="nav-btn" data-page="quiz">🎯 Quiz Arena</button>
+  <button class="nav-btn" data-page="science">🔬 Science Lab</button>
+  <button class="nav-btn" data-page="project">💡 Project Studio</button>
+  <button class="nav-btn" data-page="language">🌐 Language Lab</button>
+  <button class="nav-btn" data-page="career">🚀 Career Hub</button>
+</nav>
+
 <main>
+
+<!-- HOME -->
+<section class="page active" id="page-home">
   <section class="hero">
-    <div class="tag">✦ EXPLORE THE PAST WITH AI</div>
-    <h2>History Has A Story.<br>Let's Discover It.</h2>
-    <p>Travel through time, investigate historical events, explore real-world evidence and uncover the stories hidden behind history.</p>
+    <div class="tag">✦ YOUR PERSONAL AI KNOWLEDGE UNIVERSE</div>
+    <h2>Explore the Past.<br>Understand the Present.</h2>
+    <p>Step into history, understand science, build knowledge and explore new possibilities with Zayra — your AI learning companion.</p>
   </section>
 
   <section class="panel">
-    <div class="panel-title">🌍 Start Your Historical Investigation</div>
+    <div class="panel-title">🌀 Initiate Your Time Journey</div>
+    <label for="homeEvent">ENTER A HISTORICAL EVENT, YEAR OR CIVILIZATION</label>
+    <input id="homeEvent" placeholder="Example: Ancient Egypt, 1920, Titanic...">
+    <div class="chips">
+      <button class="chip" data-history="Jallianwala Bagh Massacre 1919">Jallianwala Bagh</button>
+      <button class="chip" data-history="Ancient Egypt">Ancient Egypt</button>
+      <button class="chip" data-history="Titanic disaster 1912">Titanic</button>
+      <button class="chip" data-history="Indus Valley Civilization">Indus Valley</button>
+    </div>
+    <button class="primary full" id="homeTravel">⌛ INITIATE TIME TRAVEL</button>
+  </section>
+
+  <div class="section-heading">
+    <h2>Your Knowledge Universe</h2>
+    <p>Choose a destination and start learning something new.</p>
+  </div>
+
+  <div class="grid">
+    <button class="feature" data-go="history"><div class="emoji">🌍</div><strong>History Explorer</strong><small>Investigate events, evidence and mysteries.</small></button>
+    <button class="feature" data-go="study"><div class="emoji">📚</div><strong>Study Room</strong><small>Understand topics with your personal AI tutor.</small></button>
+    <button class="feature" data-go="notes"><div class="emoji">📝</div><strong>Notes Studio</strong><small>Create structured notes and revision material.</small></button>
+    <button class="feature" data-go="quiz"><div class="emoji">🎯</div><strong>Quiz Arena</strong><small>Test your knowledge with MCQs.</small></button>
+    <button class="feature" data-go="science"><div class="emoji">🔬</div><strong>Science Lab</strong><small>Explore science, technology and space.</small></button>
+    <button class="feature" data-go="project"><div class="emoji">💡</div><strong>Project Studio</strong><small>Build assignments and project outlines.</small></button>
+    <button class="feature" data-go="language"><div class="emoji">🌐</div><strong>Language Lab</strong><small>Improve English, grammar and communication.</small></button>
+    <button class="feature" data-go="career"><div class="emoji">🚀</div><strong>Career Hub</strong><small>Explore skills, roadmaps and career paths.</small></button>
+    <button class="feature" data-go="study"><div class="emoji">🤖</div><strong>Meet Zayra</strong><small>Ask questions and get focused answers.</small></button>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="page-history">
+  <div class="section-heading">
+    <div class="tag">HISTORICAL INVESTIGATION ENGINE</div>
+    <h2>History Explorer 🌍</h2>
+    <p>Search historical events, collect web evidence and explore different perspectives.</p>
+  </div>
+
+  <section class="panel">
+    <div class="panel-title">⌛ Start Your Investigation</div>
     <div class="controls">
       <div>
-        <label for="eventInput">WHAT EVENT DO YOU WANT TO INVESTIGATE?</label>
-        <input id="eventInput" value="Jallianwala Bagh Massacre 1919" placeholder="Enter a historical event...">
+        <label for="eventInput">HISTORICAL EVENT</label>
+        <input id="eventInput" placeholder="Enter an event, year or civilization...">
       </div>
       <div>
-        <label for="language">NARRATION LANGUAGE</label>
+        <label for="language">RESPONSE LANGUAGE</label>
         <select id="language">
           <option value="English">English</option>
           <option value="Hindi">Hindi</option>
@@ -194,77 +313,291 @@ footer span{color:var(--cyan)}
       </div>
     </div>
 
-    <div class="examples">
+    <div class="chips">
       <button class="chip" data-event="Jallianwala Bagh Massacre 1919">Jallianwala Bagh 1919</button>
       <button class="chip" data-event="Indian Independence 1947">Indian Independence 1947</button>
-      <button class="chip" data-event="French Revolution 1789">French Revolution 1789</button>
+      <button class="chip" data-event="French Revolution 1789">French Revolution</button>
       <button class="chip" data-event="World War II">World War II</button>
-      <button class="chip" data-event="Ancient Indus Valley Civilization">Indus Valley Civilization</button>
+      <button class="chip" data-event="Ancient Indus Valley Civilization">Indus Valley</button>
     </div>
 
-    <button class="primary investigate-btn" id="investigateBtn">⌛ START INVESTIGATION</button>
+    <button class="primary full" id="investigateBtn">⌛ START INVESTIGATION</button>
 
     <div class="progress-wrap" id="progressWrap">
-      <div class="progress-text"><span id="progressMessage">Preparing investigation...</span><span id="progressPercent">0%</span></div>
+      <div class="progress-text"><span id="progressMessage">Preparing...</span><span id="progressPercent">0%</span></div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       <div class="steps">
-        <span class="step" id="step1">01 · Searching history</span>
-        <span class="step" id="step2">02 · Collecting evidence</span>
-        <span class="step" id="step3">03 · AI investigation</span>
-        <span class="step" id="step4">04 · Building story</span>
+        <span class="step" id="step1">01 · Searching</span>
+        <span class="step" id="step2">02 · Evidence</span>
+        <span class="step" id="step3">03 · AI analysis</span>
+        <span class="step" id="step4">04 · Results</span>
       </div>
     </div>
-    <div class="error" id="errorBox"></div>
+    <div class="error" id="historyError"></div>
   </section>
 
-  <section id="results">
+  <div id="results">
     <section class="panel">
       <div class="result-heading">
         <h3 id="resultTitle">Historical Investigation</h3>
         <span class="pill" id="evidenceBadge">Evidence collected</span>
       </div>
-      <div class="story" id="storyContent"></div>
-
-      <div class="story-actions">
+      <div class="output" id="storyContent"></div>
+      <div class="output-actions">
         <button class="primary" id="speakBtn">▶ Listen to Story</button>
         <button class="secondary" id="stopBtn">■ Stop Voice</button>
         <button class="secondary" id="copyBtn">▣ Copy Story</button>
       </div>
-
       <div class="fact-box">
         <h4>✦ A SURPRISING HISTORICAL DETAIL</h4>
-        <p id="surpriseFact">Discovering an interesting detail...</p>
+        <p id="surpriseFact"></p>
       </div>
     </section>
 
     <section class="panel">
       <div class="panel-title">📚 Historical Evidence & Sources</div>
-      <p style="font-size:12px;color:var(--muted);line-height:1.7">
-        Explore the web sources collected during this investigation. Sources are provided for further reading and verification.
-      </p>
+      <p class="mode-description">Explore the sources collected during this investigation. Verify historical claims with original references wherever possible.</p>
       <div class="sources" id="sourcesList"></div>
     </section>
 
     <section class="panel">
-      <div class="panel-title">🔎 Ask Zayra — Your History Guide</div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:15px;line-height:1.6">
-        Have another question? Continue investigating this historical event with AI.
-      </p>
-      <div class="chat-area">
-        <textarea id="questionInput" placeholder="Ask anything about this historical event..."></textarea>
-        <div class="chat-row">
-          <button class="primary" id="askBtn">Ask Zayra →</button>
-          <span id="askStatus" style="font-size:11px;color:var(--muted)"></span>
-        </div>
-        <div id="chatResponse"></div>
-      </div>
+      <div class="panel-title">🔎 Ask Zayra — History Guide</div>
+      <p class="mode-description">Ask a follow-up question. Zayra will answer that question directly without restarting the investigation.</p>
+      <textarea id="questionInput" placeholder="Example: Why did this event happen? What happened afterwards?"></textarea>
+      <button class="primary full" id="askBtn">Ask Zayra →</button>
+      <div class="mode-description" id="askStatus"></div>
+      <div class="chat-response" id="chatResponse"></div>
     </section>
+  </div>
+</section>
+
+<!-- STUDY ROOM -->
+<section class="page" id="page-study">
+  <div class="section-heading">
+    <div class="tag">YOUR PERSONAL LEARNING SPACE</div>
+    <h2>Study Room 📚</h2>
+    <p>Understand difficult topics through simple, step-by-step explanations.</p>
+  </div>
+  <section class="panel">
+    <div class="panel-title">🤖 Ask Zayra — Study Tutor</div>
+    <div class="form-grid">
+      <div>
+        <label>SUBJECT / TOPIC</label>
+        <input id="studyTopic" placeholder="Example: Python, Physics, History">
+      </div>
+      <div>
+        <label>LEARNING LEVEL</label>
+        <select id="studyLevel">
+          <option>Beginner</option><option>School</option>
+          <option>College</option><option>University</option>
+          <option>Research</option>
+        </select>
+      </div>
+      <div>
+        <label>LANGUAGE</label>
+        <select id="studyLanguage"><option>English</option><option>Hindi</option></select>
+      </div>
+      <div>
+        <label>EXPLANATION LENGTH</label>
+        <select id="studyDetail"><option>Short</option><option selected>Medium</option><option>Detailed</option></select>
+      </div>
+      <div class="wide">
+        <label>WHAT DO YOU WANT TO LEARN?</label>
+        <textarea id="studyQuestion" placeholder="Explain optical fibre communication with its working, types and applications..."></textarea>
+      </div>
+    </div>
+    <button class="primary full" id="studyBtn">✨ Explain with Zayra</button>
+    <div class="error" id="studyError"></div>
+    <div class="panel hidden" id="studyOutputPanel">
+      <div class="result-heading"><h3>Zayra's Explanation</h3><span class="pill">Study Tutor</span></div>
+      <div class="output" id="studyOutput"></div>
+      <div class="output-actions">
+        <button class="secondary" data-copy="studyOutput">Copy Explanation</button>
+        <button class="secondary" data-speak="studyOutput">🔊 Listen</button>
+      </div>
+    </div>
   </section>
+</section>
+
+<!-- NOTES -->
+<section class="page" id="page-notes">
+  <div class="section-heading">
+    <div class="tag">LEARN · ORGANIZE · REVISE</div>
+    <h2>Notes Studio 📝</h2>
+    <p>Generate clear, organized notes for your subjects and save them in your browser.</p>
+  </div>
+  <section class="panel">
+    <div class="panel-title">Create Your Notes</div>
+    <label>TOPIC</label>
+    <input id="notesTopic" placeholder="Example: Object Oriented Programming">
+    <div class="form-grid" style="margin-top:13px">
+      <div><label>LANGUAGE</label><select id="notesLanguage"><option>English</option><option>Hindi</option></select></div>
+      <div><label>DETAIL</label><select id="notesDetail"><option>Short</option><option selected>Medium</option><option>Detailed</option></select></div>
+    </div>
+    <button class="primary full" id="notesBtn">Generate Study Notes</button>
+    <div class="error" id="notesError"></div>
+    <div class="panel hidden" id="notesOutputPanel">
+      <div class="result-heading"><h3>Your Notes</h3><span class="pill">AI Generated</span></div>
+      <div class="output" id="notesOutput"></div>
+      <div class="output-actions">
+        <button class="secondary" data-copy="notesOutput">Copy Notes</button>
+        <button class="secondary" id="saveNotesBtn">☆ Save Notes</button>
+        <button class="secondary" id="downloadNotesBtn">↓ Download TXT</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">📂 Saved Notes</div>
+      <div id="savedNotes" class="empty-state">Your saved notes will appear here.</div>
+    </div>
+  </section>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="page-quiz">
+  <div class="section-heading">
+    <div class="tag">TEST YOUR KNOWLEDGE</div>
+    <h2>Quiz Arena 🎯</h2>
+    <p>Practice multiple-choice questions and understand why an answer is correct.</p>
+  </div>
+  <section class="panel">
+    <div class="panel-title">Build Your Quiz</div>
+    <label>SUBJECT OR TOPIC</label>
+    <input id="quizTopic" placeholder="Example: Basic Python Programming">
+    <div class="form-grid" style="margin-top:13px">
+      <div><label>DIFFICULTY</label><select id="quizDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+      <div><label>NUMBER OF QUESTIONS</label><select id="quizCount"><option>5</option><option selected>10</option><option>15</option></select></div>
+      <div><label>LANGUAGE</label><select id="quizLanguage"><option>English</option><option>Hindi</option></select></div>
+    </div>
+    <button class="primary full" id="quizBtn">Generate Quiz Questions</button>
+    <div class="error" id="quizError"></div>
+    <div class="panel hidden" id="quizOutputPanel">
+      <div class="result-heading"><h3>Your Practice Quiz</h3><span class="pill">Quiz Arena</span></div>
+      <div class="output" id="quizOutput"></div>
+      <div class="output-actions"><button class="secondary" data-copy="quizOutput">Copy Quiz</button></div>
+    </div>
+  </section>
+</section>
+
+<!-- SCIENCE -->
+<section class="page" id="page-science">
+  <div class="section-heading">
+    <div class="tag">CURIOSITY MEETS SCIENCE</div>
+    <h2>Science Lab 🔬</h2>
+    <p>Explore how the universe, nature and technology work.</p>
+  </div>
+  <section class="panel">
+    <div class="panel-title">Ask the Science Lab</div>
+    <label>CHOOSE A FIELD</label>
+    <select id="scienceSubject">
+      <option>Physics</option><option>Chemistry</option>
+      <option>Biology</option><option>Space Science</option>
+      <option>Computer Science</option><option>Artificial Intelligence</option>
+      <option>Mathematics</option>
+    </select>
+    <label style="margin-top:14px">YOUR QUESTION</label>
+    <textarea id="scienceQuestion" placeholder="How does an optical fibre transmit light? Explain with a simple example."></textarea>
+    <label style="margin-top:13px">LANGUAGE</label>
+    <select id="scienceLanguage"><option>English</option><option>Hindi</option></select>
+    <button class="primary full" id="scienceBtn">Explore Science</button>
+    <div class="error" id="scienceError"></div>
+    <div class="panel hidden" id="scienceOutputPanel">
+      <div class="panel-title">🔬 Science Explanation</div>
+      <div class="output" id="scienceOutput"></div>
+      <div class="output-actions"><button class="secondary" data-copy="scienceOutput">Copy</button><button class="secondary" data-speak="scienceOutput">🔊 Listen</button></div>
+    </div>
+  </section>
+</section>
+
+<!-- PROJECT -->
+<section class="page" id="page-project">
+  <div class="section-heading">
+    <div class="tag">TURN IDEAS INTO REAL PROJECTS</div>
+    <h2>Project Studio 💡</h2>
+    <p>Plan assignments, reports and projects with clear explanations and practical structure.</p>
+  </div>
+  <section class="panel">
+    <div class="panel-title">Create a Project Plan</div>
+    <label>PROJECT TOPIC / TITLE</label>
+    <input id="projectTopic" placeholder="Example: AI Based Student Attendance System">
+    <div class="form-grid" style="margin-top:13px">
+      <div><label>PROJECT TYPE</label><select id="projectType"><option>Academic Project</option><option>Assignment</option><option>Research Report</option><option>Presentation Outline</option><option>Working Model</option></select></div>
+      <div><label>LEVEL</label><select id="projectLevel"><option>School</option><option>College</option><option>University</option><option>Beginner</option></select></div>
+      <div><label>LANGUAGE</label><select id="projectLanguage"><option>English</option><option>Hindi</option></select></div>
+    </div>
+    <button class="primary full" id="projectBtn">Build My Project</button>
+    <div class="error" id="projectError"></div>
+    <div class="panel hidden" id="projectOutputPanel">
+      <div class="panel-title">Your Project Blueprint</div>
+      <div class="output" id="projectOutput"></div>
+      <div class="output-actions"><button class="secondary" data-copy="projectOutput">Copy Project</button><button class="secondary" id="downloadProjectBtn">↓ Download TXT</button></div>
+    </div>
+  </section>
+</section>
+
+<!-- LANGUAGE -->
+<section class="page" id="page-language">
+  <div class="section-heading">
+    <div class="tag">BUILD YOUR COMMUNICATION SKILLS</div>
+    <h2>Language Lab 🌐</h2>
+    <p>Improve vocabulary, grammar, writing and everyday communication.</p>
+  </div>
+  <section class="panel">
+    <div class="panel-title">Your English Learning Partner</div>
+    <label>SELECT ACTIVITY</label>
+    <select id="languageActivity">
+      <option>Vocabulary and word meanings</option>
+      <option>Grammar explanation</option>
+      <option>Correct my sentence</option>
+      <option>Improve my writing</option>
+      <option>Daily conversation practice</option>
+      <option>Professional communication</option>
+    </select>
+    <label style="margin-top:14px">ENTER YOUR TEXT OR QUESTION</label>
+    <textarea id="languageQuestion" placeholder="Write a sentence, ask a grammar question or enter a word..."></textarea>
+    <label style="margin-top:13px">EXPLANATION LANGUAGE</label>
+    <select id="languageLabLanguage"><option>English</option><option>Hindi</option></select>
+    <button class="primary full" id="languageBtn">Practice with Zayra</button>
+    <div class="error" id="languageError"></div>
+    <div class="panel hidden" id="languageOutputPanel">
+      <div class="panel-title">Language Coach</div>
+      <div class="output" id="languageOutput"></div>
+      <div class="output-actions"><button class="secondary" data-copy="languageOutput">Copy</button><button class="secondary" data-speak="languageOutput">🔊 Listen</button></div>
+    </div>
+  </section>
+</section>
+
+<!-- CAREER -->
+<section class="page" id="page-career">
+  <div class="section-heading">
+    <div class="tag">PLAN YOUR NEXT MOVE</div>
+    <h2>Career Hub 🚀</h2>
+    <p>Discover career paths, build skills and create a practical learning roadmap.</p>
+  </div>
+  <section class="panel">
+    <div class="panel-title">Build Your Career Roadmap</div>
+    <label>YOUR INTEREST OR CAREER GOAL</label>
+    <input id="careerGoal" placeholder="Example: Become a Data Scientist">
+    <div class="form-grid" style="margin-top:13px">
+      <div><label>YOUR CURRENT LEVEL</label><select id="careerLevel"><option>Complete Beginner</option><option>Student</option><option>Intermediate</option><option>Advanced</option></select></div>
+      <div><label>LANGUAGE</label><select id="careerLanguage"><option>English</option><option>Hindi</option></select></div>
+    </div>
+    <button class="primary full" id="careerBtn">Create My Roadmap</button>
+    <div class="error" id="careerError"></div>
+    <div class="panel hidden" id="careerOutputPanel">
+      <div class="panel-title">Your Career Roadmap</div>
+      <div class="output" id="careerOutput"></div>
+      <div class="output-actions"><button class="secondary" data-copy="careerOutput">Copy Roadmap</button><button class="secondary" data-speak="careerOutput">🔊 Listen</button></div>
+    </div>
+  </section>
+</section>
+
 </main>
 
-<footer>TIME TRAVEL AI <span>✦</span> Explore the past. Understand the present.</footer>
+<footer>TIME TRAVEL AI <span>✦</span> Explore the Past. Understand the Present. Create the Future.</footer>
 
 <script>
+"use strict";
+
 const API_BASE = "https://timetravel-ai-backend-31j8.onrender.com";
 
 let currentResearchId = null;
@@ -272,133 +605,169 @@ let currentEvent = "";
 let currentStory = "";
 let currentSources = [];
 let progressTimer = null;
+let speechQueue = [];
+let speechIndex = 0;
+let speechActive = false;
 
 const $ = id => document.getElementById(id);
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
-  })[char]);
+
+// ---------------- NAVIGATION ----------------
+
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("active", page.id === "page-" + name);
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === name);
+  });
+
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function setProgress(percent, message, activeStep) {
-  $("progressFill").style.width = percent + "%";
-  $("progressPercent").textContent = percent + "%";
-  $("progressMessage").textContent = message;
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
 
-  for (let i = 1; i <= 4; i++) {
-    $("step" + i).classList.toggle("active", i <= activeStep);
-  }
-}
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.go));
+});
 
-function showError(message) {
-  $("errorBox").style.display = "block";
-  $("errorBox").textContent = message;
-}
 
-function hideError() {
-  $("errorBox").style.display = "none";
-}
+// ---------------- API ----------------
 
 async function apiRequest(path, body = null) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 120000);
+  const timeout = setTimeout(() => controller.abort(), 150000);
 
   try {
     const response = await fetch(API_BASE + path, {
       method: body ? "POST" : "GET",
       headers: body ? {"Content-Type":"application/json"} : {},
       body: body ? JSON.stringify(body) : undefined,
-      signal: controller.signal
+      signal:controller.signal
     });
 
     let data;
+
     try {
       data = await response.json();
     } catch {
-      throw new Error("The server returned an invalid response. Please try again.");
+      throw new Error("Server returned an invalid response. Please try again.");
     }
 
-    if (!response.ok) {
-      throw new Error(data.error || data.message || `Server error (${response.status})`);
-    }
-
-    if (data.success === false) {
-      throw new Error(data.error || data.message || "The request could not be completed.");
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || `Server error (${response.status})`);
     }
 
     return data;
-  } catch (error) {
-    if (error.name === "AbortError") {
+
+  } catch(error) {
+    if(error.name === "AbortError") {
       throw new Error("The request took too long. Render may be waking up. Please try again.");
     }
-    if (error instanceof TypeError) {
-      throw new Error("Could not connect to the backend. Check your internet connection and try again.");
+
+    if(error instanceof TypeError) {
+      throw new Error("Cannot connect to the backend. Check your internet connection.");
     }
+
     throw error;
+
   } finally {
     clearTimeout(timeout);
   }
 }
 
+
 async function checkHealth() {
   try {
     const data = await apiRequest("/api/health");
+
     $("healthDot").classList.add("online");
-    $("healthText").textContent = data.ai_configured ? "AI Backend Online" : "Backend Online · AI key missing";
+
+    $("healthText").textContent = data.ai_configured
+      ? "AI Backend Online"
+      : "Backend Online · AI key missing";
+
   } catch {
     $("healthDot").classList.remove("online");
     $("healthText").textContent = "Backend unavailable";
   }
 }
 
-function extractFact(text) {
-  const paragraphs = text.split(/\n+/).map(p => p.trim()).filter(p => p.length > 65);
-  const useful = paragraphs.find(p =>
-    /surpris|interest|remark|fact|detail|unusual|however|despite|although/i.test(p)
-  );
-  return (useful || paragraphs[1] || paragraphs[0] || "Explore the investigation above to discover more historical details.").slice(0, 500);
+
+// ---------------- UI HELPERS ----------------
+
+function showError(id, message) {
+  const box = $(id);
+  box.textContent = message;
+  box.style.display = "block";
 }
+
+function hideError(id) {
+  $(id).style.display = "none";
+}
+
+function setBusy(button, busy, text, original) {
+  button.disabled = busy;
+  button.textContent = busy ? text : original;
+}
+
+function showOutput(panelId, outputId, text) {
+  $(outputId).textContent = text || "No response received.";
+  $(panelId).classList.remove("hidden");
+}
+
+function extractFact(text) {
+  const lines = text.split(/\n+/).map(x => x.trim()).filter(x => x.length > 50);
+
+  const match = lines.find(x =>
+    /surprising historical detail|surprising detail|interesting fact|remarkable fact|one surprising/i.test(x)
+  );
+
+  return (match || lines[lines.length - 1] || "Explore the investigation above to discover more.").slice(0,500);
+}
+
+
+// ---------------- HISTORY SOURCES ----------------
 
 function displaySources(sources) {
   const container = $("sourcesList");
   container.innerHTML = "";
 
-  if (!Array.isArray(sources) || sources.length === 0) {
-    container.innerHTML = '<p style="color:var(--muted);font-size:12px">No source links were returned by the research service.</p>';
+  if(!Array.isArray(sources) || !sources.length) {
+    container.textContent = "No source links were returned.";
     return;
   }
 
-  sources.forEach((source, index) => {
-    const title = source.title || source.name || `Historical Source ${index + 1}`;
-    const url = source.url || source.link || "";
-    const snippet = source.snippet || source.description || "";
-
+  sources.forEach((source,index) => {
     const item = document.createElement("div");
     item.className = "source";
 
-    const heading = document.createElement("strong");
-    heading.textContent = `${index + 1}. ${title}`;
-    item.appendChild(heading);
+    const title = document.createElement("strong");
+    title.textContent = `${index+1}. ${source.title || "Historical Source"}`;
+    item.appendChild(title);
 
-    if (url) {
+    if(source.url) {
       try {
-        const parsed = new URL(url);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        const url = new URL(source.url);
+
+        if(url.protocol === "https:" || url.protocol === "http:") {
           const link = document.createElement("a");
-          link.href = parsed.href;
+          link.href = url.href;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          link.textContent = parsed.hostname + " ↗";
+          link.textContent = url.hostname + " ↗";
           link.style.cssText = "font-size:11px;color:var(--cyan);text-decoration:none";
           item.appendChild(link);
         }
       } catch {}
     }
 
-    if (snippet) {
+    if(source.snippet) {
       const description = document.createElement("p");
-      description.textContent = snippet;
+      description.textContent = source.snippet;
       item.appendChild(description);
     }
 
@@ -406,18 +775,30 @@ function displaySources(sources) {
   });
 }
 
+
+// ---------------- HISTORY INVESTIGATION ----------------
+
+function setProgress(percent,message,step) {
+  $("progressFill").style.width = percent + "%";
+  $("progressPercent").textContent = percent + "%";
+  $("progressMessage").textContent = message;
+
+  for(let i=1;i<=4;i++) {
+    $("step"+i).classList.toggle("active",i<=step);
+  }
+}
+
 async function investigate() {
   const event = $("eventInput").value.trim();
   const language = $("language").value;
 
-  if (!event) {
-    showError("Please enter a historical event first.");
-    $("eventInput").focus();
+  if(!event) {
+    showError("historyError","Please enter a historical event.");
     return;
   }
 
-  stopStory();
-  hideError();
+  stopVoice();
+  hideError("historyError");
 
   currentResearchId = null;
   currentEvent = event;
@@ -426,61 +807,68 @@ async function investigate() {
 
   $("results").style.display = "none";
   $("progressWrap").style.display = "block";
-  $("investigateBtn").disabled = true;
-  $("investigateBtn").textContent = "INVESTIGATION IN PROGRESS...";
 
-  let simulatedProgress = 5;
-  setProgress(5, "Connecting to historical research engine...", 1);
+  const button = $("investigateBtn");
+  setBusy(button,true,"INVESTIGATION IN PROGRESS...","⌛ START INVESTIGATION");
+
+  let progress = 5;
+
+  setProgress(5,"Connecting to historical research engine...",1);
+
+  if(progressTimer) clearInterval(progressTimer);
 
   progressTimer = setInterval(() => {
-    simulatedProgress = Math.min(simulatedProgress + 2, 88);
-    const step = simulatedProgress < 30 ? 1 : simulatedProgress < 55 ? 2 : simulatedProgress < 80 ? 3 : 4;
+    progress = Math.min(progress+2,88);
+
+    const step = progress < 30 ? 1 : progress < 55 ? 2 : progress < 80 ? 3 : 4;
+
     const messages = [
       "Searching historical records...",
-      "Collecting available web evidence...",
-      "AI is examining the evidence...",
-      "Preparing your historical story..."
+      "Collecting available evidence...",
+      "AI is examining historical information...",
+      "Preparing your investigation..."
     ];
-    setProgress(simulatedProgress, messages[step - 1], step);
-  }, 1100);
+
+    setProgress(progress,messages[step-1],step);
+  },1100);
 
   try {
-    // STEP 1: Collect research sources
-    const research = await apiRequest("/api/research", {event});
+    const research = await apiRequest("/api/research",{event});
 
-    currentResearchId = research.research_id || null;
+    currentResearchId = research.research_id;
     currentSources = research.sources || [];
 
-    if (!currentResearchId) {
-      throw new Error("Research completed but no research session ID was returned. Please check the backend app.py deployment.");
+    if(!currentResearchId) {
+      throw new Error("No research session was returned by the backend.");
     }
 
-    setProgress(65, "Research collected. Asking AI to investigate...", 3);
+    setProgress(65,"Evidence collected. Preparing investigation...",3);
 
-    // STEP 2: Ask AI to build the investigation
-    const prompt = `Investigate "${event}" in depth using the collected historical evidence.
+    const question = `Investigate the historical event "${event}" in detail using the collected evidence.
 
-Create an engaging, detailed historical investigation with these sections:
-1. Entering the Past — set the historical scene.
+Create a clear and engaging investigation with these sections:
+
+1. Entering the Past — historical background and setting.
 2. The Historical Story — explain what happened in chronological order.
-3. Evidence Investigation — discuss available evidence and sources.
-4. Different Historical Accounts — explain differing perspectives where relevant.
-5. What We Still Don't Know — identify uncertainties and disputed claims.
+3. Evidence Investigation — explain available evidence.
+4. Different Historical Accounts — compare perspectives where relevant.
+5. What We Still Don't Know — explain uncertainties and disputed claims.
 6. Final Historical Verdict — provide a balanced conclusion.
-7. One Surprising Historical Detail — share an interesting fact supported by the available evidence.
+7. One Surprising Historical Detail — give one interesting evidence-supported fact.
 
-Be accurate, engaging and easy to understand. Clearly distinguish established facts from disputed claims. Do not invent sources, quotations, statistics or events. If evidence is limited, say so. Respond in ${language}.`;
+Do not invent facts, quotations, statistics or sources. Clearly distinguish confirmed information from disputed claims.`;
 
-    const result = await apiRequest("/api/ask", {
+    const result = await apiRequest("/api/ask",{
       event,
-      research_id: currentResearchId,
-      question: prompt,
-      language
+      research_id:currentResearchId,
+      question,
+      language,
+      mode:"investigation"
     });
 
-    if (progressTimer) clearInterval(progressTimer);
+    if(progressTimer) clearInterval(progressTimer);
 
-    currentStory = result.answer || "The AI did not return a story. Please try again.";
+    currentStory = result.answer || "No investigation was returned.";
     currentSources = result.sources || currentSources;
 
     $("resultTitle").textContent = event;
@@ -489,154 +877,550 @@ Be accurate, engaging and easy to understand. Clearly distinguish established fa
 
     $("storyContent").textContent = currentStory;
     $("surpriseFact").textContent = extractFact(currentStory);
+
     displaySources(currentSources);
 
     $("chatResponse").style.display = "none";
     $("questionInput").value = "";
-
     $("results").style.display = "block";
-    setProgress(100, "Historical investigation completed!", 4);
+
+    setProgress(100,"Historical investigation completed!",4);
 
     setTimeout(() => {
-      $("results").scrollIntoView({behavior:"smooth", block:"start"});
-    }, 250);
+      $("results").scrollIntoView({behavior:"smooth",block:"start"});
+    },250);
 
-  } catch (error) {
-    if (progressTimer) clearInterval(progressTimer);
-    showError("Investigation failed: " + error.message);
-    setProgress(0, "Investigation could not be completed.", 1);
+  } catch(error) {
+    if(progressTimer) clearInterval(progressTimer);
+
+    showError("historyError","Investigation failed: "+error.message);
+    setProgress(0,"Investigation could not be completed.",1);
+
   } finally {
-    $("investigateBtn").disabled = false;
-    $("investigateBtn").textContent = "⌛ START INVESTIGATION";
+    setBusy(button,false,"","⌛ START INVESTIGATION");
   }
 }
 
+
+// ---------------- HISTORY FOLLOW-UP ----------------
+
 async function askZayra() {
   const question = $("questionInput").value.trim();
-  if (!question) {
-    $("questionInput").focus();
-    $("askStatus").textContent = "Enter a question first.";
+
+  if(!question) {
+    $("askStatus").textContent = "Please enter a question first.";
     return;
   }
 
-  if (!currentResearchId) {
-    $("askStatus").textContent = "Please run an investigation first.";
+  if(!currentResearchId) {
+    $("askStatus").textContent = "Please investigate an event first.";
     return;
   }
 
   const button = $("askBtn");
-  button.disabled = true;
-  button.textContent = "Thinking...";
-  $("askStatus").textContent = "Zayra is examining the evidence...";
+
+  setBusy(button,true,"Thinking...","Ask Zayra →");
+  $("askStatus").textContent = "Zayra is examining your question...";
   $("chatResponse").style.display = "none";
 
   try {
-    const result = await apiRequest("/api/ask", {
-      event: currentEvent,
-      research_id: currentResearchId,
+    const result = await apiRequest("/api/ask",{
+      event:currentEvent,
+      research_id:currentResearchId,
       question,
-      language: $("language").value
+      language:$("language").value,
+      mode:"followup"
     });
 
     $("chatResponse").textContent = result.answer || "No answer received.";
     $("chatResponse").style.display = "block";
-    $("askStatus").textContent = "Answer generated successfully.";
+    $("askStatus").textContent = "Answer generated.";
 
-    if (result.sources) {
-      currentSources = result.sources;
-      displaySources(currentSources);
+    $("chatResponse").scrollIntoView({behavior:"smooth",block:"nearest"});
+
+  } catch(error) {
+    $("askStatus").textContent = error.message;
+
+  } finally {
+    setBusy(button,false,"","Ask Zayra →");
+  }
+}
+
+
+// ---------------- TUTOR API ----------------
+
+async function runTutor(config) {
+  const {
+    mode,question,topic,language,level,detail,
+    buttonId,errorId,panelId,outputId,buttonText
+  } = config;
+
+  if(!question || !question.trim()) {
+    showError(errorId,"Please enter your topic or question.");
+    return;
+  }
+
+  hideError(errorId);
+
+  const button = $(buttonId);
+  setBusy(button,true,"Zayra is thinking... ",buttonText);
+
+  try {
+    const result = await apiRequest("/api/tutor",{
+      mode,
+      question,
+      topic:topic || "",
+      language:language || "English",
+      level:level || "Beginner",
+      detail:detail || "Medium"
+    });
+
+    showOutput(panelId,outputId,result.answer);
+
+    $(panelId).scrollIntoView({behavior:"smooth",block:"nearest"});
+
+  } catch(error) {
+    showError(errorId,error.message);
+
+  } finally {
+    setBusy(button,false,"",buttonText);
+  }
+}
+
+
+// ---------------- FEATURE CONNECTIONS ----------------
+
+$("studyBtn").addEventListener("click",() => {
+  runTutor({
+    mode:"study",
+    question:$("studyQuestion").value,
+    topic:$("studyTopic").value,
+    language:$("studyLanguage").value,
+    level:$("studyLevel").value,
+    detail:$("studyDetail").value,
+    buttonId:"studyBtn",
+    errorId:"studyError",
+    panelId:"studyOutputPanel",
+    outputId:"studyOutput",
+    buttonText:"✨ Explain with Zayra"
+  });
+});
+
+$("notesBtn").addEventListener("click",() => {
+  const topic = $("notesTopic").value.trim();
+
+  runTutor({
+    mode:"notes",
+    question:`Create organized study notes on "${topic}". Include definition, explanation, important headings, examples, key points and revision summary.`,
+    topic,
+    language:$("notesLanguage").value,
+    detail:$("notesDetail").value,
+    buttonId:"notesBtn",
+    errorId:"notesError",
+    panelId:"notesOutputPanel",
+    outputId:"notesOutput",
+    buttonText:"Generate Study Notes"
+  });
+});
+
+$("quizBtn").addEventListener("click",() => {
+  const topic = $("quizTopic").value.trim();
+
+  runTutor({
+    mode:"quiz",
+    question:`Create ${$("quizCount").value} ${$("quizDifficulty").value} difficulty multiple-choice questions about "${topic}". Each question must have four options A, B, C and D. Put the correct answer and a short explanation after each question. Clearly number every question.`,
+    topic,
+    language:$("quizLanguage").value,
+    level:$("quizDifficulty").value,
+    detail:"Detailed",
+    buttonId:"quizBtn",
+    errorId:"quizError",
+    panelId:"quizOutputPanel",
+    outputId:"quizOutput",
+    buttonText:"Generate Quiz Questions"
+  });
+});
+
+$("scienceBtn").addEventListener("click",() => {
+  runTutor({
+    mode:"science",
+    question:$("scienceQuestion").value,
+    topic:$("scienceSubject").value,
+    language:$("scienceLanguage").value,
+    level:"Beginner",
+    detail:"Detailed",
+    buttonId:"scienceBtn",
+    errorId:"scienceError",
+    panelId:"scienceOutputPanel",
+    outputId:"scienceOutput",
+    buttonText:"Explore Science"
+  });
+});
+
+$("projectBtn").addEventListener("click",() => {
+  const topic = $("projectTopic").value.trim();
+
+  runTutor({
+    mode:"project",
+    question:`Help me prepare a ${$("projectType").value} about "${topic}". Include an appropriate title, introduction, objectives, methodology, detailed explanation, tools or requirements, applications and conclusion. Explain the project clearly at my level. Do not invent experimental results.`,
+    topic,
+    language:$("projectLanguage").value,
+    level:$("projectLevel").value,
+    detail:"Detailed",
+    buttonId:"projectBtn",
+    errorId:"projectError",
+    panelId:"projectOutputPanel",
+    outputId:"projectOutput",
+    buttonText:"Build My Project"
+  });
+});
+
+$("languageBtn").addEventListener("click",() => {
+  runTutor({
+    mode:"language",
+    question:`Activity: ${$("languageActivity").value}\n\nMy text or question: ${$("languageQuestion").value}`,
+    topic:"English language learning",
+    language:$("languageLabLanguage").value,
+    level:"Beginner",
+    detail:"Medium",
+    buttonId:"languageBtn",
+    errorId:"languageError",
+    panelId:"languageOutputPanel",
+    outputId:"languageOutput",
+    buttonText:"Practice with Zayra"
+  });
+});
+
+$("careerBtn").addEventListener("click",() => {
+  const goal = $("careerGoal").value.trim();
+
+  runTutor({
+    mode:"career",
+    question:`Create a practical step-by-step career roadmap for "${goal}". Include skills to learn in order, tools, beginner projects, portfolio ideas, practice plan and suggested next steps. Be realistic and do not guarantee a job or salary.`,
+    topic:goal,
+    language:$("careerLanguage").value,
+    level:$("careerLevel").value,
+    detail:"Detailed",
+    buttonId:"careerBtn",
+    errorId:"careerError",
+    panelId:"careerOutputPanel",
+    outputId:"careerOutput",
+    buttonText:"Create My Roadmap"
+  });
+});
+
+
+// ---------------- LOCAL NOTES STORAGE ----------------
+
+function getSavedNotes() {
+  try {
+    return JSON.parse(localStorage.getItem("ttai_saved_notes") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function renderSavedNotes() {
+  const container = $("savedNotes");
+  const notes = getSavedNotes();
+
+  container.innerHTML = "";
+
+  if(!notes.length) {
+    container.textContent = "Your saved notes will appear here.";
+    container.className = "empty-state";
+    return;
+  }
+
+  container.className = "";
+
+  notes.forEach((note,index) => {
+    const card = document.createElement("div");
+    card.className = "source";
+
+    const title = document.createElement("strong");
+    title.textContent = note.title;
+    card.appendChild(title);
+
+    const preview = document.createElement("p");
+    preview.textContent = note.content.slice(0,180)+"...";
+    card.appendChild(preview);
+
+    const open = document.createElement("button");
+    open.className = "secondary";
+    open.textContent = "Open";
+    open.style.marginTop = "10px";
+
+    open.addEventListener("click",() => {
+      $("notesTopic").value = note.title;
+      showOutput("notesOutputPanel","notesOutput",note.content);
+    });
+
+    const remove = document.createElement("button");
+    remove.className = "secondary";
+    remove.textContent = "Delete";
+    remove.style.margin = "10px 0 0 8px";
+
+    remove.addEventListener("click",() => {
+      const updated = getSavedNotes();
+      updated.splice(index,1);
+      localStorage.setItem("ttai_saved_notes",JSON.stringify(updated));
+      renderSavedNotes();
+    });
+
+    card.append(open,remove);
+    container.appendChild(card);
+  });
+}
+
+$("saveNotesBtn").addEventListener("click",() => {
+  const title = $("notesTopic").value.trim();
+  const content = $("notesOutput").textContent;
+
+  if(!content) return;
+
+  const notes = getSavedNotes();
+
+  notes.unshift({
+    title:title || "Untitled Notes",
+    content,
+    createdAt:new Date().toISOString()
+  });
+
+  try {
+    localStorage.setItem(
+      "ttai_saved_notes",
+      JSON.stringify(notes.slice(0,30))
+    );
+
+    $("saveNotesBtn").textContent = "✓ Saved";
+    setTimeout(() => $("saveNotesBtn").textContent = "☆ Save Notes",1500);
+    renderSavedNotes();
+
+  } catch {
+    alert("Browser storage is full. Delete some saved notes and try again.");
+  }
+});
+
+
+// ---------------- DOWNLOAD / COPY ----------------
+
+function downloadText(elementId,filename) {
+  const content = $(elementId).textContent;
+
+  if(!content) return;
+
+  const blob = new Blob([content],{type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+$("downloadNotesBtn").addEventListener("click",() => {
+  downloadText("notesOutput","TimeTravel-AI-Notes.txt");
+});
+
+$("downloadProjectBtn").addEventListener("click",() => {
+  downloadText("projectOutput","TimeTravel-AI-Project.txt");
+});
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click",async() => {
+    const text = $(button.dataset.copy).textContent;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      const original = button.textContent;
+      button.textContent = "✓ Copied";
+      setTimeout(() => button.textContent = original,1500);
+    } catch {
+      alert("Copy is unavailable in this browser.");
+    }
+  });
+});
+
+
+// ---------------- VOICE ENGINE ----------------
+
+function splitForSpeech(text,maxLength=850) {
+  const sentences = text
+    .replace(/\n+/g,". ")
+    .match(/[^.!?।]+[.!?।]?/g) || [text];
+
+  const chunks = [];
+  let current = "";
+
+  sentences.forEach(sentence => {
+    const part = sentence.trim();
+
+    if(!part) return;
+
+    if((current+" "+part).length > maxLength && current) {
+      chunks.push(current.trim());
+      current = part;
+    } else {
+      current += " "+part;
+    }
+  });
+
+  if(current.trim()) chunks.push(current.trim());
+
+  return chunks;
+}
+
+function stopVoice() {
+  speechActive = false;
+  speechQueue = [];
+  speechIndex = 0;
+
+  if("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  if($("speakBtn")) $("speakBtn").textContent = "▶ Listen to Story";
+}
+
+function speakChunks(text,language,buttonId) {
+  if(!("speechSynthesis" in window)) {
+    alert("Voice is not supported in this browser. Please use Chrome.");
+    return;
+  }
+
+  stopVoice();
+
+  speechQueue = splitForSpeech(text);
+  speechIndex = 0;
+  speechActive = true;
+
+  const lang = language === "Hindi" ? "hi-IN" : "en-US";
+
+  function speakNext() {
+    if(!speechActive || speechIndex >= speechQueue.length) {
+      speechActive = false;
+      $(buttonId).textContent = "▶ Listen";
+      return;
     }
 
-    $("chatResponse").scrollIntoView({behavior:"smooth", block:"nearest"});
-  } catch (error) {
-    $("askStatus").textContent = error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Ask Zayra →";
+    const utterance = new SpeechSynthesisUtterance(
+      speechQueue[speechIndex]
+    );
+
+    utterance.lang = lang;
+    utterance.rate = 0.91;
+    utterance.pitch = 1.02;
+    utterance.volume = 1;
+
+    const voices = speechSynthesis.getVoices();
+
+    const voice = voices.find(v =>
+      language === "Hindi"
+        ? v.lang.toLowerCase().startsWith("hi")
+        : v.lang.toLowerCase().startsWith("en")
+    );
+
+    if(voice) utterance.voice = voice;
+
+    utterance.onend = () => {
+      speechIndex++;
+      speakNext();
+    };
+
+    utterance.onerror = () => {
+      speechActive = false;
+      $(buttonId).textContent = "▶ Listen";
+    };
+
+    speechSynthesis.speak(utterance);
+    $(buttonId).textContent = "🔊 Speaking...";
+  }
+
+  // Give the browser time to load available voices.
+  if(speechSynthesis.getVoices().length) {
+    speakNext();
+  } else {
+    speechSynthesis.onvoiceschanged = () => {
+      speechSynthesis.onvoiceschanged = null;
+      if(speechActive) speakNext();
+    };
+
+    setTimeout(() => {
+      if(speechActive && speechIndex === 0) speakNext();
+    },1200);
   }
 }
 
 function speakStory() {
-  if (!currentStory) return;
+  if(!currentStory) return;
 
-  if (!("speechSynthesis" in window)) {
-    alert("Your browser does not support voice narration. Please use Chrome.");
+  speakChunks(currentStory,$("language").value,"speakBtn");
+}
+
+$("speakBtn").addEventListener("click",speakStory);
+$("stopBtn").addEventListener("click",stopVoice);
+
+document.querySelectorAll("[data-speak]").forEach(button => {
+  button.addEventListener("click",() => {
+    const text = $(button.dataset.speak).textContent;
+    const language = $("studyLanguage")?.value || "English";
+    speakChunks(text,language,button.dataset.speak === "studyOutput" ? "studySpeakTemp" : "speakBtn");
+  });
+});
+
+
+// ---------------- EVENT LISTENERS ----------------
+
+$("investigateBtn").addEventListener("click",investigate);
+$("askBtn").addEventListener("click",askZayra);
+
+$("homeTravel").addEventListener("click",() => {
+  const event = $("homeEvent").value.trim();
+
+  if(!event) {
+    $("homeEvent").focus();
     return;
   }
 
-  stopStory();
-
-  const utterance = new SpeechSynthesisUtterance(currentStory);
-  const language = $("language").value;
-  utterance.lang = language === "Hindi" ? "hi-IN" : "en-US";
-  utterance.rate = 0.91;
-  utterance.pitch = 1.02;
-  utterance.volume = 1;
-
-  const voices = speechSynthesis.getVoices();
-  const preferred = voices.find(v =>
-    language === "Hindi"
-      ? v.lang.toLowerCase().startsWith("hi")
-      : v.lang.toLowerCase().startsWith("en")
-  );
-
-  if (preferred) utterance.voice = preferred;
-
-  utterance.onstart = () => {
-    $("speakBtn").textContent = "🔊 Speaking...";
-  };
-  utterance.onend = () => {
-    $("speakBtn").textContent = "▶ Listen to Story";
-  };
-  utterance.onerror = () => {
-    $("speakBtn").textContent = "▶ Listen to Story";
-  };
-
-  speechSynthesis.speak(utterance);
-}
-
-function stopStory() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-  $("speakBtn").textContent = "▶ Listen to Story";
-}
-
-async function copyStory() {
-  if (!currentStory) return;
-  try {
-    await navigator.clipboard.writeText(currentStory);
-    $("copyBtn").textContent = "✓ Copied!";
-    setTimeout(() => $("copyBtn").textContent = "▣ Copy Story", 1800);
-  } catch {
-    alert("Copy is not available in this browser.");
-  }
-}
-
-$("investigateBtn").addEventListener("click", investigate);
-$("askBtn").addEventListener("click", askZayra);
-$("speakBtn").addEventListener("click", speakStory);
-$("stopBtn").addEventListener("click", stopStory);
-$("copyBtn").addEventListener("click", copyStory);
-
-$("eventInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") investigate();
+  $("eventInput").value = event;
+  showPage("history");
+  investigate();
 });
 
-$("questionInput").addEventListener("keydown", e => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
+$("eventInput").addEventListener("keydown",event => {
+  if(event.key === "Enter") investigate();
+});
+
+$("questionInput").addEventListener("keydown",event => {
+  if(event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
     askZayra();
   }
 });
 
-document.querySelectorAll(".chip").forEach(chip => {
-  chip.addEventListener("click", () => {
-    $("eventInput").value = chip.dataset.event;
+document.querySelectorAll("[data-event]").forEach(button => {
+  button.addEventListener("click",() => {
+    $("eventInput").value = button.dataset.event;
     $("eventInput").focus();
   });
 });
 
+document.querySelectorAll("[data-history]").forEach(button => {
+  button.addEventListener("click",() => {
+    $("homeEvent").value = button.dataset.history;
+  });
+});
+
+
+// ---------------- START ----------------
+
+renderSavedNotes();
 checkHealth();
-setInterval(checkHealth, 60000);
+setInterval(checkHealth,60000);
+
 </script>
 </body>
 </html>
