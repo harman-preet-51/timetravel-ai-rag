@@ -5,6 +5,7 @@ import uuid
 import time
 import socket
 import ipaddress
+import threading
 import requests
 
 from urllib.parse import urlparse
@@ -26,13 +27,11 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 research_library = {}
 SESSION_LIMIT = 15
 SESSION_LIFETIME = 3 * 60 * 60
+session_lock = threading.Lock()
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; TimeTravelAI/2.0)"
+    "User-Agent": "Mozilla/5.0 (compatible; TimeTravelAI/3.0)"
 }
-
-ALLOWED_LANGUAGES = ("english", "hindi")
-
 
 # ---------------- BASIC HELPERS ----------------
 
@@ -43,27 +42,7 @@ def clean_text(value, limit=10000):
 
 
 def get_language(value):
-    value = clean_text(value, 20).lower()
-    return "Hindi" if value == "hindi" else "English"
-
-
-def cleanup_sessions():
-    now = time.time()
-
-    expired = [
-        key for key, value in research_library.items()
-        if now - value["created_at"] > SESSION_LIFETIME
-    ]
-
-    for key in expired:
-        research_library.pop(key, None)
-
-    while len(research_library) > SESSION_LIMIT:
-        oldest = min(
-            research_library,
-            key=lambda key: research_library[key]["created_at"]
-        )
-        research_library.pop(oldest, None)
+    return "Hindi" if clean_text(value, 20).lower() == "hindi" else "English"
 
 
 def api_error(message, status=400):
@@ -71,6 +50,26 @@ def api_error(message, status=400):
         "success": False,
         "error": message
     }), status
+
+
+def cleanup_sessions():
+    now = time.time()
+
+    with session_lock:
+        expired = [
+            key for key, value in research_library.items()
+            if now - value["created_at"] > SESSION_LIFETIME
+        ]
+
+        for key in expired:
+            research_library.pop(key, None)
+
+        while len(research_library) > SESSION_LIMIT:
+            oldest = min(
+                research_library,
+                key=lambda key: research_library[key]["created_at"]
+            )
+            research_library.pop(oldest, None)
 
 
 # ---------------- URL SAFETY ----------------
@@ -94,6 +93,9 @@ def safe_public_url(url):
             hostname, None, type=socket.SOCK_STREAM
         )
 
+        if not addresses:
+            return False
+
         for address in addresses:
             ip = ipaddress.ip_address(address[4][0])
 
@@ -108,7 +110,7 @@ def safe_public_url(url):
 
 # ---------------- HISTORICAL SEARCH ----------------
 
-def search_history(event):
+def search_duckduckgo(event):
     queries = [
         f"{event} history timeline facts",
         f"{event} historical records evidence",
@@ -118,40 +120,107 @@ def search_history(event):
     results = []
     seen = set()
 
-    try:
-        with DDGS() as ddgs:
-            for query in queries:
-                try:
-                    found = ddgs.text(query, max_results=4)
+    for query in queries:
+        try:
+            with DDGS() as ddgs:
+                found = ddgs.text(query, max_results=5)
 
-                    for item in found:
-                        url = item.get("href") or item.get("url")
+                for item in found:
+                    url = item.get("href") or item.get("url")
 
-                        if not url or url in seen:
-                            continue
+                    if not url or url in seen:
+                        continue
 
-                        seen.add(url)
+                    parsed = urlparse(url)
 
-                        results.append({
-                            "title": clean_text(
-                                item.get("title"), 250
-                            ),
-                            "url": url,
-                            "snippet": clean_text(
-                                item.get("body"), 700
-                            )
-                        })
+                    if parsed.scheme not in ("http", "https"):
+                        continue
 
-                        if len(results) >= 7:
-                            return results
+                    seen.add(url)
 
-                except Exception as error:
-                    print("Search error:", str(error))
+                    results.append({
+                        "title": clean_text(item.get("title"), 250),
+                        "url": url,
+                        "snippet": clean_text(item.get("body"), 900)
+                    })
 
-    except Exception as error:
-        print("DuckDuckGo error:", str(error))
+                    if len(results) >= 8:
+                        return results
+
+        except Exception as error:
+            print("DuckDuckGo query failed:", str(error))
+            continue
 
     return results
+
+
+def search_wikipedia(event):
+    """Backup source discovery when DuckDuckGo is unavailable."""
+
+    try:
+        response = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            params={
+                "action": "query",
+                "list": "search",
+                "srsearch": event,
+                "format": "json",
+                "srlimit": 5
+            },
+            headers=HEADERS,
+            timeout=(5, 12)
+        )
+
+        response.raise_for_status()
+        data = response.json()
+
+        results = []
+
+        for item in data.get("query", {}).get("search", []):
+            title = clean_text(item.get("title"), 250)
+
+            if not title:
+                continue
+
+            results.append({
+                "title": title,
+                "url": "https://en.wikipedia.org/wiki/" + requests.utils.quote(
+                    title.replace(" ", "_")
+                ),
+                "snippet": clean_text(
+                    BeautifulSoup(
+                        item.get("snippet", ""),
+                        "html.parser"
+                    ).get_text(" "),
+                    900
+                )
+            })
+
+        return results
+
+    except Exception as error:
+        print("Backup search failed:", str(error))
+        return []
+
+
+def search_history(event):
+    results = []
+    seen = set()
+
+    # Primary search
+    for source in search_duckduckgo(event):
+        if source["url"] not in seen:
+            seen.add(source["url"])
+            results.append(source)
+
+    # Add backup sources if primary search returned too few results
+    if len(results) < 4:
+        for source in search_wikipedia(event):
+            if source["url"] not in seen:
+                seen.add(source["url"])
+                results.append(source)
+
+    return results[:10]
 
 
 # ---------------- PAGE EXTRACTION ----------------
@@ -168,7 +237,7 @@ def extract_page(source):
         response = requests.get(
             url,
             headers=HEADERS,
-            timeout=(4, 8),
+            timeout=(5, 10),
             allow_redirects=False,
             stream=True
         )
@@ -183,15 +252,18 @@ def extract_page(source):
         if "text/html" not in content_type:
             return None
 
-        content = b""
+        content = bytearray()
 
         for chunk in response.iter_content(8192):
-            content += chunk
+            if not chunk:
+                continue
 
-            if len(content) > 1_000_000:
+            content.extend(chunk)
+
+            if len(content) >= 1_000_000:
                 break
 
-        soup = BeautifulSoup(content, "html.parser")
+        soup = BeautifulSoup(bytes(content), "html.parser")
 
         for tag in soup([
             "script", "style", "nav", "footer",
@@ -207,7 +279,8 @@ def extract_page(source):
         )
 
         text = clean_text(
-            article.get_text(" ", strip=True), 5000
+            article.get_text(" ", strip=True),
+            6000
         )
 
         if len(text) < 200:
@@ -221,7 +294,7 @@ def extract_page(source):
         }
 
     except Exception as error:
-        print("Extraction error:", str(error))
+        print("Page extraction failed:", str(error))
         return None
 
     finally:
@@ -238,7 +311,8 @@ STOP_WORDS = {
     "tell", "explain", "give", "please", "into", "their",
     "have", "has", "had", "you", "your", "can", "could",
     "would", "should", "why", "after", "before", "there",
-    "then", "them", "its", "his", "her", "our", "but"
+    "then", "them", "its", "his", "her", "our", "but",
+    "history", "historical", "event", "detail", "story"
 }
 
 
@@ -253,7 +327,7 @@ def split_text(text, chunk_size=160, overlap=25):
         if len(part) > 80:
             chunks.append(part)
 
-        start += chunk_size - overlap
+        start += max(1, chunk_size - overlap)
 
     return chunks
 
@@ -275,10 +349,14 @@ def retrieve_evidence(chunks, question, max_chars=3000):
 
         score = len(question_words.intersection(chunk_words))
 
-        if score > 0:
+        if score:
             scored.append((score, chunk))
 
     scored.sort(key=lambda item: item[0], reverse=True)
+
+    # If keyword matching finds nothing, use the first available chunks.
+    if not scored:
+        scored = [(1, chunk) for chunk in chunks[:8]]
 
     selected = []
     total = 0
@@ -299,7 +377,7 @@ def retrieve_evidence(chunks, question, max_chars=3000):
 
 def build_evidence_text(evidence):
     if not evidence:
-        return "No directly matching evidence was found."
+        return "Limited evidence was found. Be transparent about uncertainty."
 
     return "\n\n".join(
         f"Evidence {i + 1}: {item}"
@@ -312,133 +390,144 @@ def build_evidence_text(evidence):
 def call_groq(system_prompt, user_prompt, max_tokens=1000):
     if not GROQ_API_KEY:
         raise Exception(
-            "GROQ_API_KEY is missing. Add it in Render Environment Variables."
+            "GROQ_API_KEY is missing. Check Render Environment Variables."
         )
 
     payload = {
         "model": MODEL_NAME,
         "messages": [
-            {
-                "role": "system",
-                "content": system_prompt
-            },
-            {
-                "role": "user",
-                "content": user_prompt
-            }
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt}
         ],
         "temperature": 0.35,
         "max_tokens": max_tokens
     }
 
-    try:
-        response = requests.post(
-            GROQ_URL,
-            headers={
-                "Authorization": f"Bearer {GROQ_API_KEY}",
-                "Content-Type": "application/json"
-            },
-            json=payload,
-            timeout=90
-        )
+    headers = {
+        "Authorization": f"Bearer {GROQ_API_KEY}",
+        "Content-Type": "application/json"
+    }
 
-    except requests.Timeout:
-        raise Exception(
-            "AI response timed out. Please try again."
-        )
+    last_error = "AI service is temporarily unavailable."
 
-    except requests.RequestException as error:
-        raise Exception(
-            f"Could not connect to AI service: {str(error)}"
-        )
-
-    if response.status_code == 413:
-        raise ValueError("INPUT_TOO_LARGE")
-
-    if response.status_code == 429:
-        raise Exception(
-            "AI service is receiving too many requests. Please wait a little and try again."
-        )
-
-    if response.status_code >= 500:
-        raise Exception(
-            "AI service is temporarily unavailable. Please try again."
-        )
-
-    if response.status_code != 200:
+    # Retry temporary network, rate-limit and server errors.
+    for attempt in range(3):
         try:
-            error_data = response.json()
-            message = error_data.get(
-                "error", {}
-            ).get("message", response.text[:300])
-        except Exception:
-            message = response.text[:300]
+            response = requests.post(
+                GROQ_URL,
+                headers=headers,
+                json=payload,
+                timeout=(15, 100)
+            )
 
-        raise Exception(
-            f"Groq error ({response.status_code}): {message}"
-        )
+            if response.status_code == 413:
+                raise ValueError("INPUT_TOO_LARGE")
 
-    try:
-        data = response.json()
+            if response.status_code == 429:
+                last_error = (
+                    "AI service is busy because of request limits. "
+                    "Please wait a little and try again."
+                )
+                if attempt < 2:
+                    time.sleep(2 * (attempt + 1))
+                    continue
+                raise Exception(last_error)
 
-        answer = (
-            data.get("choices", [{}])[0]
-            .get("message", {})
-            .get("content", "")
-        )
+            if response.status_code >= 500:
+                last_error = (
+                    "AI service is temporarily unavailable. "
+                    "Please try again."
+                )
+                if attempt < 2:
+                    time.sleep(2 * (attempt + 1))
+                    continue
+                raise Exception(last_error)
 
-    except Exception:
-        raise Exception("AI returned an invalid response.")
+            if response.status_code != 200:
+                try:
+                    error_data = response.json()
+                    error_info = error_data.get("error", {})
+                    message = (
+                        error_info.get("message")
+                        if isinstance(error_info, dict)
+                        else str(error_info)
+                    ) or response.text[:300]
+                except Exception:
+                    message = response.text[:300]
 
-    if not answer or not answer.strip():
-        raise Exception("AI returned an empty answer.")
+                raise Exception(
+                    f"Groq error ({response.status_code}): {message}"
+                )
 
-    return answer.strip()
+            data = response.json()
+
+            answer = (
+                data.get("choices", [{}])[0]
+                .get("message", {})
+                .get("content", "")
+            )
+
+            if not answer or not answer.strip():
+                raise Exception("AI returned an empty response.")
+
+            return answer.strip()
+
+        except ValueError:
+            raise
+
+        except requests.Timeout:
+            last_error = "AI response timed out. Please try again."
+            if attempt < 2:
+                time.sleep(1)
+                continue
+
+        except requests.RequestException as error:
+            last_error = "Could not connect to the AI service."
+            print("Groq connection error:", str(error))
+            if attempt < 2:
+                time.sleep(1)
+                continue
+
+    raise Exception(last_error)
 
 
 # ---------------- HISTORICAL INVESTIGATION ----------------
 
-def generate_history_answer(
-    event, question, language, chunks, mode
-):
+def generate_history_answer(event, question, language, chunks, mode):
     if mode == "followup":
         system_prompt = f"""
 You are Zayra, a helpful historical research assistant.
 
-The user is continuing an existing historical investigation.
+The user is continuing an existing investigation.
 
-IMPORTANT RULES:
+STRICT RULES:
 - Answer ONLY the exact question asked.
 - Never restart the investigation.
 - Never rewrite the entire historical story.
-- Never automatically use investigation headings.
+- Never use the seven investigation headings.
 - Do not add unrelated information.
 - Give a direct answer first.
 - Normally answer in 2 to 5 short paragraphs.
-- If the question is simple, keep the answer short.
-- If evidence is uncertain, clearly say so.
-- Never invent facts, dates, quotes or sources.
+- Keep simple questions short.
+- Clearly identify uncertain or disputed information.
+- Never invent facts, dates, quotations or sources.
 - Use {language} only.
 """
-
         max_tokens = 650
 
     else:
         system_prompt = f"""
-You are Zayra, an intelligent historical investigation assistant.
+You are Zayra, an accurate and engaging historical investigation assistant.
 
-Your task is to investigate historical events using evidence.
-
-IMPORTANT:
-- Be accurate, engaging and easy to understand.
+RULES:
 - Explain events in chronological order.
 - Separate confirmed facts from disputed claims.
-- Never invent historical facts, quotations, statistics or sources.
-- If evidence is insufficient, say so honestly.
-- Do not present speculation as fact.
+- Never invent facts, quotations, statistics or sources.
+- Clearly state when evidence is insufficient.
+- Use understandable language.
 - Use {language} only.
 
-For a main investigation, use these sections:
+For the main investigation, use these sections:
 
 1. Entering the Past
 2. The Historical Story
@@ -448,12 +537,13 @@ For a main investigation, use these sections:
 6. Final Historical Verdict
 7. One Surprising Historical Detail
 """
-
         max_tokens = 1500
 
     for limit in (3000, 1800, 900):
         evidence = retrieve_evidence(
-            chunks, question, max_chars=limit
+            chunks,
+            question,
+            max_chars=limit
         )
 
         user_prompt = f"""
@@ -466,8 +556,7 @@ AVAILABLE EVIDENCE:
 {build_evidence_text(evidence)}
 
 Answer in {language}.
-
-Remember: evidence may be incomplete. Do not invent details.
+Do not invent details that are not supported.
 """
 
         try:
@@ -486,7 +575,7 @@ Remember: evidence may be incomplete. Do not invent details.
             print("Reducing evidence context:", limit)
 
     raise Exception(
-        "The request is too large. Please try a shorter question."
+        "The request is too large. Try a shorter question."
     )
 
 
@@ -495,70 +584,62 @@ Remember: evidence may be incomplete. Do not invent details.
 TUTOR_MODES = {
     "study": """
 Act as an excellent personal study tutor.
-Explain the topic step by step, using simple language.
+Explain topics step by step using simple language.
 Include definitions, examples and important points.
-Do not create a fictional story unless specifically requested.
+Do not create fictional stories unless requested.
 """,
 
     "notes": """
-Create well-organized study notes.
-Use clear headings, definitions, key points and examples.
-Finish with a short revision summary.
-Keep the notes relevant to the requested topic.
+Create organized study notes with clear headings,
+definitions, key points, examples and a revision summary.
+Stay relevant to the requested topic.
 """,
 
     "quiz": """
 Act as a quiz creator and examiner.
 Create multiple-choice questions with four options.
 Include the correct answer and a short explanation.
-Do not reveal answers before the questions.
-If the user requests a specific number, follow it.
+Follow the requested question count.
 """,
 
     "science": """
 Act as a science teacher.
-Explain scientific concepts accurately and step by step.
-Include real-world examples and simple explanations.
-For formulas, explain every symbol and unit.
+Explain concepts accurately and step by step.
+Include real-world examples.
+Explain every formula symbol and unit.
 Never invent experimental results.
 """,
 
     "project": """
 Act as an academic project guide.
-Help create a useful, original and understandable project.
-Use sections such as title, introduction, objectives,
-methodology, explanation, applications and conclusion
-when they are relevant to the user's request.
-Do not fabricate research results or references.
+Create understandable and useful project material.
+Use relevant sections such as introduction,
+objectives, methodology, explanation and conclusion.
+Never fabricate results or references.
 """,
 
     "language": """
 Act as a friendly English language tutor.
-Help with vocabulary, grammar, sentence correction,
-writing, reading and communication.
-Explain corrections clearly with examples.
+Help with vocabulary, grammar, writing and communication.
+Explain corrections with examples.
 Use Hindi explanations only when requested.
 """,
 
     "career": """
 Act as a practical career and skills guide.
-Give realistic beginner-friendly roadmaps.
-Mention skills, learning order, projects and next steps.
-Do not guarantee jobs, salaries or placements.
+Give realistic learning roadmaps, skills and projects.
+Never guarantee jobs, salaries or placements.
 """,
 
     "general": """
-Act as a helpful, accurate AI assistant.
+Act as a helpful and accurate AI assistant.
 Answer the user's actual question directly.
-Use examples when useful.
 Do not turn ordinary questions into fictional stories.
 """
 }
 
 
-def generate_tutor_answer(
-    question, mode, language, topic, level, detail
-):
+def generate_tutor_answer(question, mode, language, topic, level, detail):
     mode = mode.lower().strip()
 
     if mode not in TUTOR_MODES:
@@ -567,36 +648,31 @@ def generate_tutor_answer(
     language = get_language(language)
 
     system_prompt = f"""
-You are Zayra, a smart and friendly AI learning assistant
-inside TimeTravel AI.
+You are Zayra, the AI learning assistant inside TimeTravel AI.
 
 YOUR ROLE:
 {TUTOR_MODES[mode]}
 
-STRICT RESPONSE RULES:
-- Answer the user's actual request.
+STRICT RULES:
+- Answer the actual request.
 - Never write a fictional story unless explicitly requested.
-- Do not turn a normal question into a story.
-- Do not repeat the same introduction unnecessarily.
+- Do not turn ordinary questions into stories.
 - Do not add unrelated sections.
 - Use accurate and understandable explanations.
-- If you do not know something, say so.
-- Follow the requested language.
+- If unsure, say so.
 - Use {language} only.
-- Do not use Punjabi.
+- Never use Punjabi.
 """
 
     user_prompt = f"""
 SUBJECT OR TOPIC: {topic or "Not specified"}
-
 LEARNING LEVEL: {level or "Beginner"}
-
 REQUESTED DETAIL: {detail or "Medium"}
 
 TASK:
 {question}
 
-Please respond in {language}.
+Respond in {language}.
 """
 
     max_tokens = 1400
@@ -606,11 +682,7 @@ Please respond in {language}.
     elif detail.lower() == "detailed":
         max_tokens = 2200
 
-    return call_groq(
-        system_prompt,
-        user_prompt,
-        max_tokens
-    )
+    return call_groq(system_prompt, user_prompt, max_tokens)
 
 
 # ---------------- API: HOME & HEALTH ----------------
@@ -643,9 +715,7 @@ def research():
         event = clean_text(data.get("event"), 250)
 
         if not event:
-            return api_error(
-                "Please enter a historical event."
-            )
+            return api_error("Please enter a historical event.")
 
         print("Research started:", event)
 
@@ -653,8 +723,9 @@ def research():
 
         if not sources:
             return api_error(
-                "No historical sources found. Try another event.",
-                404
+                "Search services could not find sources right now. "
+                "Please wait a moment and try again.",
+                503
             )
 
         extracted = []
@@ -675,6 +746,7 @@ def research():
                 except Exception as error:
                     print("Extraction task error:", str(error))
 
+        # Always preserve search snippets when a page cannot be opened.
         existing_urls = {
             item["url"] for item in extracted
         }
@@ -691,21 +763,28 @@ def research():
         chunks = []
 
         for source in extracted:
-            chunks.extend(
-                split_text(source.get("content", ""))
+            content = source.get("content", "")
+            if content:
+                chunks.extend(split_text(content))
+
+        # Last fallback: use snippets directly.
+        if not chunks:
+            fallback_text = " ".join(
+                item.get("snippet", "") for item in sources
             )
+            chunks = split_text(fallback_text)
 
         if not chunks:
             return api_error(
-                "No usable historical evidence could be collected.",
+                "Search results were found, but usable evidence was unavailable. "
+                "Try a more specific event name.",
                 502
             )
 
         research_id = str(uuid.uuid4())
 
-        cleanup_sessions()
-
-        research_library[research_id] = {
+        session = {
+            "id": research_id,
             "event": event,
             "sources": [
                 {
@@ -719,13 +798,25 @@ def research():
             "created_at": time.time()
         }
 
-        print("Research completed:", research_id)
+        cleanup_sessions()
+
+        with session_lock:
+            research_library[research_id] = session
+
+        print(
+            "Research completed:",
+            research_id,
+            "Sources:",
+            len(extracted),
+            "Evidence chunks:",
+            len(chunks)
+        )
 
         return jsonify({
             "success": True,
             "research_id": research_id,
             "event": event,
-            "sources": research_library[research_id]["sources"],
+            "sources": session["sources"],
             "source_count": len(extracted),
             "evidence_count": len(chunks),
             "message": "Historical research completed."
@@ -735,8 +826,9 @@ def research():
         print("Research error:", str(error))
 
         return api_error(
-            "Research could not be completed. Please try again.",
-            500
+            "Research encountered a temporary problem. "
+            "Please try again in a moment.",
+            503
         )
 
 
@@ -763,26 +855,28 @@ def ask():
 
         cleanup_sessions()
 
-        session = (
-            research_library.get(research_id)
-            if research_id else None
-        )
+        session = None
 
-        if not session and event:
-            matching = [
-                item for item in research_library.values()
-                if item["event"].lower() == event.lower()
-            ]
+        with session_lock:
+            if research_id:
+                session = research_library.get(research_id)
 
-            if matching:
-                session = max(
-                    matching,
-                    key=lambda item: item["created_at"]
-                )
+            if not session and event:
+                matching = [
+                    item for item in research_library.values()
+                    if item["event"].lower() == event.lower()
+                ]
+
+                if matching:
+                    session = max(
+                        matching,
+                        key=lambda item: item["created_at"]
+                    )
 
         if not session:
             return api_error(
-                "Research session expired. Please investigate this event again.",
+                "This research session has expired. "
+                "Please investigate the event again.",
                 404
             )
 
@@ -799,7 +893,7 @@ def ask():
         return jsonify({
             "success": True,
             "event": event,
-            "research_id": research_id,
+            "research_id": session["id"],
             "answer": answer,
             "sources": session["sources"],
             "evidence_used": evidence_used,
@@ -812,7 +906,7 @@ def ask():
 
         return api_error(
             f"Zayra could not answer: {str(error)}",
-            500
+            503
         )
 
 
@@ -837,21 +931,13 @@ def tutor():
         )
 
         topic = clean_text(data.get("topic"), 250)
-        level = clean_text(
-            data.get("level", "Beginner"), 50
-        )
-        detail = clean_text(
-            data.get("detail", "Medium"), 30
-        )
+        level = clean_text(data.get("level", "Beginner"), 50)
+        detail = clean_text(data.get("detail", "Medium"), 30)
 
         if not question:
-            return api_error(
-                "Please enter your question."
-            )
+            return api_error("Please enter your question.")
 
-        allowed_modes = set(TUTOR_MODES.keys())
-
-        if mode not in allowed_modes:
+        if mode not in TUTOR_MODES:
             mode = "general"
 
         answer = generate_tutor_answer(
@@ -876,7 +962,7 @@ def tutor():
 
         return api_error(
             f"Zayra could not complete this task: {str(error)}",
-            500
+            503
         )
 
 
@@ -892,10 +978,7 @@ def request_too_large(error):
 
 @app.errorhandler(404)
 def not_found(error):
-    return api_error(
-        "API route not found.",
-        404
-    )
+    return api_error("API route not found.", 404)
 
 
 @app.errorhandler(500)
