@@ -1,0 +1,147 @@
+
+/* TIME TRAVEL AI — EDUCATION PROFILE */
+
+.tt-profile {
+  max-width: 900px;
+  margin: 25px auto;
+}
+
+.tt-profile-hero {
+  padding: 30px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #e4faff, #f0edff);
+  border: 1px solid #ccecf7;
+  margin-bottom: 22px;
+}
+
+.tt-profile-hero h2 {
+  color: #173d61;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.tt-profile-hero p {
+  color: #617b96;
+  line-height: 1.7;
+}
+
+.tt-profile-card {
+  background: rgba(255,255,255,.94);
+  border: 1px solid #d9eaf5;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 15px 40px rgba(40,120,160,.09);
+  margin-bottom: 20px;
+}
+
+.tt-profile-card h3 {
+  color: #183b5c;
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.tt-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.tt-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tt-profile-field label {
+  color: #385875;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.tt-profile-field input,
+.tt-profile-field select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d6e7f2;
+  border-radius: 12px;
+  background: #f8fcff;
+  color: #183b5c;
+  outline: none;
+}
+
+.tt-profile-field input:focus,
+.tt-profile-field select:focus {
+  border-color: #18bcd4;
+  box-shadow: 0 0 0 3px #18bcd41c;
+}
+
+.tt-profile-wide {
+  grid-column: 1 / -1;
+}
+
+.tt-profile-save {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #12bcd1, #6488f5);
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.tt-profile-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px #18bcd433;
+}
+
+.tt-profile-message {
+  display: none;
+  padding: 13px;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: #e8faf2;
+  color: #13865e;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tt-profile-summary {
+  padding: 18px;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #effaff, #f5f1ff);
+  color: #345775;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.tt-profile-summary strong {
+  color: #173d61;
+}
+
+.tt-profile-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #71869c;
+  line-height: 1.7;
+}
+
+@media(max-width:600px) {
+  .tt-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tt-profile-wide {
+    grid-column: auto;
+  }
+
+  .tt-profile-card,
+  .tt-profile-hero {
+    padding: 19px;
+  }
+}
