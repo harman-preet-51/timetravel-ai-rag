@@ -208,30 +208,21 @@ footer{
 footer span{color:var(--cyan)}
 .hidden{display:none!important}
 
-/* ---------------- ANIMATED TIME PORTAL ---------------- */
+/* ANIMATED TIME PORTAL */
 
 .portal-stage{
-  width:min(100%,470px);
-  height:330px;
-  margin:0 auto 28px;
-  position:relative;
-  display:grid;
-  place-items:center;
-  perspective:900px;
-  isolation:isolate;
+  width:min(100%,470px);height:330px;margin:0 auto 28px;
+  position:relative;display:grid;place-items:center;
+  perspective:900px;isolation:isolate;
 }
 .portal-glow{
-  position:absolute;
-  width:220px;height:220px;border-radius:50%;
-  background:#51e5ef18;
-  filter:blur(45px);
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  background:#51e5ef18;filter:blur(45px);
   animation:portalGlow 4s ease-in-out infinite alternate;
 }
 .portal-core{
-  position:absolute;
-  width:125px;height:125px;border-radius:50%;
-  background:
-    radial-gradient(circle at 50% 50%,#dffeff 0%,#51e5ef 5%,#3479b7 24%,#111a36 58%,#080d19 75%);
+  position:absolute;width:125px;height:125px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#dffeff 0%,#51e5ef 5%,#3479b7 24%,#111a36 58%,#080d19 75%);
   box-shadow:0 0 25px #51e5ef99,0 0 75px #51e5ef55,inset 0 0 28px #a78bfa77;
   animation:corePulse 3s ease-in-out infinite;
 }
@@ -241,37 +232,28 @@ footer span{color:var(--cyan)}
   box-shadow:0 0 18px #51e5ef77,inset 0 0 20px #51e5ef66;
 }
 .portal-ring{
-  position:absolute;
-  width:210px;height:210px;border-radius:50%;
-  border:2px solid transparent;
-  border-top-color:var(--cyan);
+  position:absolute;width:210px;height:210px;border-radius:50%;
+  border:2px solid transparent;border-top-color:var(--cyan);
   border-bottom-color:#a78bfa;
   box-shadow:0 0 15px #51e5ef55,inset 0 0 15px #a78bfa22;
 }
 .portal-ring.ring-one{animation:spinRing 8s linear infinite}
 .portal-ring.ring-two{
-  width:260px;height:260px;
-  border-left-color:#51e5efaa;
-  border-right-color:#a78bfaaa;
-  border-top-color:transparent;border-bottom-color:transparent;
-  animation:spinRingReverse 12s linear infinite;
+  width:260px;height:260px;border-left-color:#51e5efaa;
+  border-right-color:#a78bfaaa;border-top-color:transparent;
+  border-bottom-color:transparent;animation:spinRingReverse 12s linear infinite;
 }
 .portal-ring.ring-three{
-  width:305px;height:170px;
-  border:1px solid #e7bb7077;
-  transform:rotateX(68deg);
-  animation:orbitRing 7s linear infinite;
+  width:305px;height:170px;border:1px solid #e7bb7077;
+  transform:rotateX(68deg);animation:orbitRing 7s linear infinite;
 }
 .portal-ring.ring-four{
-  width:320px;height:190px;
-  border:1px dashed #51e5ef66;
-  transform:rotateY(65deg);
-  animation:orbitRingReverse 10s linear infinite;
+  width:320px;height:190px;border:1px dashed #51e5ef66;
+  transform:rotateY(65deg);animation:orbitRingReverse 10s linear infinite;
 }
 .portal-orbit{
   position:absolute;width:330px;height:330px;border-radius:50%;
-  border:1px solid #51e5ef20;
-  animation:spinRing 25s linear infinite;
+  border:1px solid #51e5ef20;animation:spinRing 25s linear infinite;
 }
 .portal-orbit:before,.portal-orbit:after{
   content:"";position:absolute;width:7px;height:7px;border-radius:50%;
@@ -284,22 +266,14 @@ footer span{color:var(--cyan)}
   background:#b9faff;box-shadow:0 0 12px #51e5ef;
   animation:particleFloat 5s ease-in-out infinite;
 }
-.portal-particle:nth-child(1){left:12%;top:28%;animation-delay:-1s}
-.portal-particle:nth-child(2){left:24%;top:72%;animation-delay:-2s}
-.portal-particle:nth-child(3){right:16%;top:25%;animation-delay:-3s}
-.portal-particle:nth-child(4){right:23%;bottom:18%;animation-delay:-1.5s}
-.portal-particle:nth-child(5){left:50%;top:5%;animation-delay:-2.5s}
-.portal-particle:nth-child(6){right:8%;top:52%;animation-delay:-.5s}
-.portal-particle:nth-child(7){left:8%;bottom:25%;animation-delay:-3.5s}
 .portal-label{
-  position:absolute;bottom:0;left:0;right:0;
-  text-align:center;color:#8da9c6;
-  font:600 10px 'Space Grotesk';letter-spacing:4px;
-  text-shadow:0 0 12px #51e5ef66;
+  position:absolute;bottom:0;left:0;right:0;text-align:center;
+  color:#8da9c6;font:600 10px 'Space Grotesk';
+  letter-spacing:4px;text-shadow:0 0 12px #51e5ef66;
   animation:labelPulse 2.5s ease-in-out infinite;
 }
-.portal-stage.activating .portal-ring-one{animation-duration:1.1s}
-.portal-stage.activating .portal-ring-two{animation-duration:1.5s}
+.portal-stage.activating .portal-ring.ring-one{animation-duration:1.1s}
+.portal-stage.activating .portal-ring.ring-two{animation-duration:1.5s}
 .portal-stage.activating .portal-core{animation:coreActivate .9s ease-in-out infinite alternate}
 .portal-stage.activating .portal-glow{background:#51e5ef55;filter:blur(65px)}
 .portal-stage.activating .portal-label{color:var(--cyan)}
@@ -308,22 +282,10 @@ footer span{color:var(--cyan)}
 @keyframes spinRingReverse{to{transform:rotate(-360deg)}}
 @keyframes orbitRing{to{transform:rotateX(68deg) rotateZ(360deg)}}
 @keyframes orbitRingReverse{to{transform:rotateY(65deg) rotateZ(-360deg)}}
-@keyframes corePulse{
-  0%,100%{transform:scale(.94);filter:brightness(.9)}
-  50%{transform:scale(1.08);filter:brightness(1.25)}
-}
-@keyframes coreActivate{
-  from{transform:scale(1);filter:brightness(1)}
-  to{transform:scale(1.3);filter:brightness(1.8)}
-}
-@keyframes portalGlow{
-  from{transform:scale(.85);opacity:.5}
-  to{transform:scale(1.25);opacity:1}
-}
-@keyframes particleFloat{
-  0%,100%{transform:translate3d(0,0,0);opacity:.35}
-  50%{transform:translate3d(12px,-23px,0);opacity:1}
-}
+@keyframes corePulse{0%,100%{transform:scale(.94);filter:brightness(.9)}50%{transform:scale(1.08);filter:brightness(1.25)}}
+@keyframes coreActivate{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.3);filter:brightness(1.8)}}
+@keyframes portalGlow{from{transform:scale(.85);opacity:.5}to{transform:scale(1.25);opacity:1}}
+@keyframes particleFloat{0%,100%{transform:translate3d(0,0,0);opacity:.35}50%{transform:translate3d(12px,-23px,0);opacity:1}}
 @keyframes labelPulse{0%,100%{opacity:.55}50%{opacity:1}}
 
 @media(max-width:760px){
@@ -353,6 +315,11 @@ footer span{color:var(--cyan)}
   }
 }
 </style>
+
+<!-- EXTERNAL DESIGN SYSTEM: LOAD AFTER ORIGINAL STYLES -->
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/hologram.css">
+<link rel="stylesheet" href="assets/css/animations.css">
 </head>
 
 <body>
@@ -535,30 +502,11 @@ footer span{color:var(--cyan)}
   <section class="panel">
     <div class="panel-title">🤖 Ask Zayra — Study Tutor</div>
     <div class="form-grid">
-      <div>
-        <label>SUBJECT / TOPIC</label>
-        <input id="studyTopic" placeholder="Example: Python, Physics, History">
-      </div>
-      <div>
-        <label>LEARNING LEVEL</label>
-        <select id="studyLevel">
-          <option>Beginner</option><option>School</option>
-          <option>College</option><option>University</option>
-          <option>Research</option>
-        </select>
-      </div>
-      <div>
-        <label>LANGUAGE</label>
-        <select id="studyLanguage"><option>English</option><option>Hindi</option></select>
-      </div>
-      <div>
-        <label>EXPLANATION LENGTH</label>
-        <select id="studyDetail"><option>Short</option><option selected>Medium</option><option>Detailed</option></select>
-      </div>
-      <div class="wide">
-        <label>WHAT DO YOU WANT TO LEARN?</label>
-        <textarea id="studyQuestion" placeholder="Explain optical fibre communication with its working, types and applications..."></textarea>
-      </div>
+      <div><label>SUBJECT / TOPIC</label><input id="studyTopic" placeholder="Example: Python, Physics, History"></div>
+      <div><label>LEARNING LEVEL</label><select id="studyLevel"><option>Beginner</option><option>School</option><option>College</option><option>University</option><option>Research</option></select></div>
+      <div><label>LANGUAGE</label><select id="studyLanguage"><option>English</option><option>Hindi</option></select></div>
+      <div><label>EXPLANATION LENGTH</label><select id="studyDetail"><option>Short</option><option selected>Medium</option><option>Detailed</option></select></div>
+      <div class="wide"><label>WHAT DO YOU WANT TO LEARN?</label><textarea id="studyQuestion" placeholder="Explain optical fibre communication with its working, types and applications..."></textarea></div>
     </div>
     <button class="primary full" id="studyBtn">✨ Explain with Zayra</button>
     <div class="error" id="studyError"></div>
@@ -643,10 +591,9 @@ footer span{color:var(--cyan)}
     <div class="panel-title">Ask the Science Lab</div>
     <label>CHOOSE A FIELD</label>
     <select id="scienceSubject">
-      <option>Physics</option><option>Chemistry</option>
-      <option>Biology</option><option>Space Science</option>
-      <option>Computer Science</option><option>Artificial Intelligence</option>
-      <option>Mathematics</option>
+      <option>Physics</option><option>Chemistry</option><option>Biology</option>
+      <option>Space Science</option><option>Computer Science</option>
+      <option>Artificial Intelligence</option><option>Mathematics</option>
     </select>
     <label style="margin-top:14px">YOUR QUESTION</label>
     <textarea id="scienceQuestion" placeholder="How does an optical fibre transmit light? Explain with a simple example."></textarea>
@@ -699,12 +646,9 @@ footer span{color:var(--cyan)}
     <div class="panel-title">Your English Learning Partner</div>
     <label>SELECT ACTIVITY</label>
     <select id="languageActivity">
-      <option>Vocabulary and word meanings</option>
-      <option>Grammar explanation</option>
-      <option>Correct my sentence</option>
-      <option>Improve my writing</option>
-      <option>Daily conversation practice</option>
-      <option>Professional communication</option>
+      <option>Vocabulary and word meanings</option><option>Grammar explanation</option>
+      <option>Correct my sentence</option><option>Improve my writing</option>
+      <option>Daily conversation practice</option><option>Professional communication</option>
     </select>
     <label style="margin-top:14px">ENTER YOUR TEXT OR QUESTION</label>
     <textarea id="languageQuestion" placeholder="Write a sentence, ask a grammar question or enter a word..."></textarea>
@@ -765,9 +709,7 @@ let speechActive = false;
 
 const $ = id => document.getElementById(id);
 
-
-// ---------------- NAVIGATION ----------------
-
+// NAVIGATION
 function showPage(name) {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.toggle("active", page.id === "page-" + name);
@@ -788,9 +730,7 @@ document.querySelectorAll("[data-go]").forEach(button => {
   button.addEventListener("click", () => showPage(button.dataset.go));
 });
 
-
-// ---------------- API WITH SAFE RETRIES ----------------
-
+// API WITH SAFE RETRIES
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -813,7 +753,6 @@ async function apiRequest(path, body = null, options = {}) {
       });
 
       let data;
-
       try {
         data = await response.json();
       } catch {
@@ -827,7 +766,6 @@ async function apiRequest(path, body = null, options = {}) {
       }
 
       return data;
-
     } catch(error) {
       lastError = error;
 
@@ -850,7 +788,6 @@ async function apiRequest(path, body = null, options = {}) {
       }
 
       throw error;
-
     } finally {
       clearTimeout(timeout);
     }
@@ -859,26 +796,20 @@ async function apiRequest(path, body = null, options = {}) {
   throw lastError || new Error("Request failed. Please try again.");
 }
 
-
 async function checkHealth() {
   try {
     const data = await apiRequest("/api/health",null,{timeout:20000,retries:1});
-
     $("healthDot").classList.add("online");
-
     $("healthText").textContent = data.ai_configured
       ? "AI Backend Online"
       : "Backend Online · AI key missing";
-
   } catch {
     $("healthDot").classList.remove("online");
     $("healthText").textContent = "Backend unavailable";
   }
 }
 
-
-// ---------------- UI HELPERS ----------------
-
+// UI HELPERS
 function showError(id, message) {
   const box = $(id);
   box.textContent = message;
@@ -901,23 +832,17 @@ function showOutput(panelId, outputId, text) {
 
 function extractFact(text) {
   const lines = text.split(/\n+/).map(x => x.trim()).filter(x => x.length > 50);
-
   const match = lines.find(x =>
     /surprising historical detail|surprising detail|interesting fact|remarkable fact|one surprising/i.test(x)
   );
-
   return (match || lines[lines.length - 1] || "Explore the investigation above to discover more.").slice(0,500);
 }
 
-
-// ---------------- PORTAL ANIMATION ----------------
-
+// PORTAL ANIMATION
 function activatePortal(active) {
   const portal = $("portalStage");
   const label = $("portalLabel");
-
   if(!portal || !label) return;
-
   portal.classList.toggle("activating",active);
   label.textContent = active
     ? "TEMPORAL ENGINE · ACTIVATING"
@@ -927,14 +852,11 @@ function activatePortal(active) {
 function showPortalMessage(message) {
   const box = $("portalNotice");
   if(!box) return;
-
   box.textContent = message;
   box.style.display = "block";
 }
 
-
-// ---------------- HISTORY SOURCES ----------------
-
+// HISTORY SOURCES
 function displaySources(sources) {
   const container = $("sourcesList");
   container.innerHTML = "";
@@ -955,7 +877,6 @@ function displaySources(sources) {
     if(source.url) {
       try {
         const url = new URL(source.url);
-
         if(url.protocol === "https:" || url.protocol === "http:") {
           const link = document.createElement("a");
           link.href = url.href;
@@ -978,9 +899,7 @@ function displaySources(sources) {
   });
 }
 
-
-// ---------------- HISTORY INVESTIGATION ----------------
-
+// HISTORY INVESTIGATION
 function setProgress(percent,message,step) {
   $("progressFill").style.width = percent + "%";
   $("progressPercent").textContent = percent + "%";
@@ -1015,23 +934,19 @@ async function investigate() {
   setBusy(button,true,"INVESTIGATION IN PROGRESS...","⌛ START INVESTIGATION");
 
   let progress = 5;
-
   setProgress(5,"Connecting to historical research engine...",1);
 
   if(progressTimer) clearInterval(progressTimer);
 
   progressTimer = setInterval(() => {
     progress = Math.min(progress+2,88);
-
     const step = progress < 30 ? 1 : progress < 55 ? 2 : progress < 80 ? 3 : 4;
-
     const messages = [
       "Searching historical records...",
       "Collecting available evidence...",
       "AI is examining historical information...",
       "Preparing your investigation..."
     ];
-
     setProgress(progress,messages[step-1],step);
   },1100);
 
@@ -1103,19 +1018,15 @@ Do not invent facts, quotations, statistics or sources. Clearly distinguish conf
 
   } catch(error) {
     if(progressTimer) clearInterval(progressTimer);
-
     showError("historyError","Investigation failed: "+error.message);
     setProgress(0,"Investigation could not be completed.",1);
-
   } finally {
     setBusy(button,false,"","⌛ START INVESTIGATION");
     activatePortal(false);
   }
 }
 
-
-// ---------------- HISTORY FOLLOW-UP ----------------
-
+// HISTORY FOLLOW-UP
 async function askZayra() {
   const question = $("questionInput").value.trim();
 
@@ -1130,7 +1041,6 @@ async function askZayra() {
   }
 
   const button = $("askBtn");
-
   setBusy(button,true,"Thinking...","Ask Zayra →");
   $("askStatus").textContent = "Zayra is examining your question...";
   $("chatResponse").style.display = "none";
@@ -1151,20 +1061,15 @@ async function askZayra() {
     $("chatResponse").textContent = result.answer || "No answer received.";
     $("chatResponse").style.display = "block";
     $("askStatus").textContent = "Answer generated.";
-
     $("chatResponse").scrollIntoView({behavior:"smooth",block:"nearest"});
-
   } catch(error) {
     $("askStatus").textContent = error.message;
-
   } finally {
     setBusy(button,false,"","Ask Zayra →");
   }
 }
 
-
-// ---------------- TUTOR API ----------------
-
+// TUTOR API
 async function runTutor(config) {
   const {
     mode,question,topic,language,level,detail,
@@ -1177,7 +1082,6 @@ async function runTutor(config) {
   }
 
   hideError(errorId);
-
   const button = $(buttonId);
   setBusy(button,true,"Zayra is thinking... ",buttonText);
 
@@ -1196,20 +1100,15 @@ async function runTutor(config) {
     );
 
     showOutput(panelId,outputId,result.answer);
-
     $(panelId).scrollIntoView({behavior:"smooth",block:"nearest"});
-
   } catch(error) {
     showError(errorId,error.message);
-
   } finally {
     setBusy(button,false,"",buttonText);
   }
 }
 
-
-// ---------------- FEATURE CONNECTIONS ----------------
-
+// FEATURE CONNECTIONS
 $("studyBtn").addEventListener("click",() => {
   runTutor({
     mode:"study",
@@ -1218,34 +1117,28 @@ $("studyBtn").addEventListener("click",() => {
     language:$("studyLanguage").value,
     level:$("studyLevel").value,
     detail:$("studyDetail").value,
-    buttonId:"studyBtn",
-    errorId:"studyError",
-    panelId:"studyOutputPanel",
-    outputId:"studyOutput",
+    buttonId:"studyBtn",errorId:"studyError",
+    panelId:"studyOutputPanel",outputId:"studyOutput",
     buttonText:"✨ Explain with Zayra"
   });
 });
 
 $("notesBtn").addEventListener("click",() => {
   const topic = $("notesTopic").value.trim();
-
   runTutor({
     mode:"notes",
     question:`Create organized study notes on "${topic}". Include definition, explanation, important headings, examples, key points and revision summary.`,
     topic,
     language:$("notesLanguage").value,
     detail:$("notesDetail").value,
-    buttonId:"notesBtn",
-    errorId:"notesError",
-    panelId:"notesOutputPanel",
-    outputId:"notesOutput",
+    buttonId:"notesBtn",errorId:"notesError",
+    panelId:"notesOutputPanel",outputId:"notesOutput",
     buttonText:"Generate Study Notes"
   });
 });
 
 $("quizBtn").addEventListener("click",() => {
   const topic = $("quizTopic").value.trim();
-
   runTutor({
     mode:"quiz",
     question:`Create ${$("quizCount").value} ${$("quizDifficulty").value} difficulty multiple-choice questions about "${topic}". Each question must have four options A, B, C and D. Put the correct answer and a short explanation after each question. Clearly number every question.`,
@@ -1253,10 +1146,8 @@ $("quizBtn").addEventListener("click",() => {
     language:$("quizLanguage").value,
     level:$("quizDifficulty").value,
     detail:"Detailed",
-    buttonId:"quizBtn",
-    errorId:"quizError",
-    panelId:"quizOutputPanel",
-    outputId:"quizOutput",
+    buttonId:"quizBtn",errorId:"quizError",
+    panelId:"quizOutputPanel",outputId:"quizOutput",
     buttonText:"Generate Quiz Questions"
   });
 });
@@ -1269,17 +1160,14 @@ $("scienceBtn").addEventListener("click",() => {
     language:$("scienceLanguage").value,
     level:"Beginner",
     detail:"Detailed",
-    buttonId:"scienceBtn",
-    errorId:"scienceError",
-    panelId:"scienceOutputPanel",
-    outputId:"scienceOutput",
+    buttonId:"scienceBtn",errorId:"scienceError",
+    panelId:"scienceOutputPanel",outputId:"scienceOutput",
     buttonText:"Explore Science"
   });
 });
 
 $("projectBtn").addEventListener("click",() => {
   const topic = $("projectTopic").value.trim();
-
   runTutor({
     mode:"project",
     question:`Help me prepare a ${$("projectType").value} about "${topic}". Include an appropriate title, introduction, objectives, methodology, detailed explanation, tools or requirements, applications and conclusion. Explain the project clearly at my level. Do not invent experimental results.`,
@@ -1287,10 +1175,8 @@ $("projectBtn").addEventListener("click",() => {
     language:$("projectLanguage").value,
     level:$("projectLevel").value,
     detail:"Detailed",
-    buttonId:"projectBtn",
-    errorId:"projectError",
-    panelId:"projectOutputPanel",
-    outputId:"projectOutput",
+    buttonId:"projectBtn",errorId:"projectError",
+    panelId:"projectOutputPanel",outputId:"projectOutput",
     buttonText:"Build My Project"
   });
 });
@@ -1303,17 +1189,14 @@ $("languageBtn").addEventListener("click",() => {
     language:$("languageLabLanguage").value,
     level:"Beginner",
     detail:"Medium",
-    buttonId:"languageBtn",
-    errorId:"languageError",
-    panelId:"languageOutputPanel",
-    outputId:"languageOutput",
+    buttonId:"languageBtn",errorId:"languageError",
+    panelId:"languageOutputPanel",outputId:"languageOutput",
     buttonText:"Practice with Zayra"
   });
 });
 
 $("careerBtn").addEventListener("click",() => {
   const goal = $("careerGoal").value.trim();
-
   runTutor({
     mode:"career",
     question:`Create a practical step-by-step career roadmap for "${goal}". Include skills to learn in order, tools, beginner projects, portfolio ideas, practice plan and suggested next steps. Be realistic and do not guarantee a job or salary.`,
@@ -1321,17 +1204,13 @@ $("careerBtn").addEventListener("click",() => {
     language:$("careerLanguage").value,
     level:$("careerLevel").value,
     detail:"Detailed",
-    buttonId:"careerBtn",
-    errorId:"careerError",
-    panelId:"careerOutputPanel",
-    outputId:"careerOutput",
+    buttonId:"careerBtn",errorId:"careerError",
+    panelId:"careerOutputPanel",outputId:"careerOutput",
     buttonText:"Create My Roadmap"
   });
 });
 
-
-// ---------------- LOCAL NOTES STORAGE ----------------
-
+// LOCAL NOTES STORAGE
 function getSavedNotes() {
   try {
     return JSON.parse(localStorage.getItem("ttai_saved_notes") || "[]");
@@ -1343,7 +1222,6 @@ function getSavedNotes() {
 function renderSavedNotes() {
   const container = $("savedNotes");
   const notes = getSavedNotes();
-
   container.innerHTML = "";
 
   if(!notes.length) {
@@ -1370,7 +1248,6 @@ function renderSavedNotes() {
     open.className = "secondary";
     open.textContent = "Open";
     open.style.marginTop = "10px";
-
     open.addEventListener("click",() => {
       $("notesTopic").value = note.title;
       showOutput("notesOutputPanel","notesOutput",note.content);
@@ -1380,7 +1257,6 @@ function renderSavedNotes() {
     remove.className = "secondary";
     remove.textContent = "Delete";
     remove.style.margin = "10px 0 0 8px";
-
     remove.addEventListener("click",() => {
       const updated = getSavedNotes();
       updated.splice(index,1);
@@ -1396,11 +1272,9 @@ function renderSavedNotes() {
 $("saveNotesBtn").addEventListener("click",() => {
   const title = $("notesTopic").value.trim();
   const content = $("notesOutput").textContent;
-
   if(!content) return;
 
   const notes = getSavedNotes();
-
   notes.unshift({
     title:title || "Untitled Notes",
     content,
@@ -1408,36 +1282,26 @@ $("saveNotesBtn").addEventListener("click",() => {
   });
 
   try {
-    localStorage.setItem(
-      "ttai_saved_notes",
-      JSON.stringify(notes.slice(0,30))
-    );
-
+    localStorage.setItem("ttai_saved_notes",JSON.stringify(notes.slice(0,30)));
     $("saveNotesBtn").textContent = "✓ Saved";
     setTimeout(() => $("saveNotesBtn").textContent = "☆ Save Notes",1500);
     renderSavedNotes();
-
   } catch {
     alert("Browser storage is full. Delete some saved notes and try again.");
   }
 });
 
-
-// ---------------- DOWNLOAD / COPY ----------------
-
+// DOWNLOAD / COPY
 function downloadText(elementId,filename) {
   const content = $(elementId).textContent;
-
   if(!content) return;
 
   const blob = new Blob([content],{type:"text/plain;charset=utf-8"});
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-
   link.href = url;
   link.download = filename;
   link.click();
-
   setTimeout(() => URL.revokeObjectURL(url),1000);
 }
 
@@ -1452,7 +1316,6 @@ $("downloadProjectBtn").addEventListener("click",() => {
 document.querySelectorAll("[data-copy]").forEach(button => {
   button.addEventListener("click",async() => {
     const text = $(button.dataset.copy).textContent;
-
     try {
       await navigator.clipboard.writeText(text);
       const original = button.textContent;
@@ -1474,20 +1337,14 @@ $("copyBtn").addEventListener("click",async() => {
   }
 });
 
-
-// ---------------- VOICE ENGINE ----------------
-
+// VOICE ENGINE
 function splitForSpeech(text,maxLength=850) {
-  const sentences = text
-    .replace(/\n+/g,". ")
-    .match(/[^.!?।]+[.!?।]?/g) || [text];
-
+  const sentences = text.replace(/\n+/g,". ").match(/[^.!?।]+[.!?।]?/g) || [text];
   const chunks = [];
   let current = "";
 
   sentences.forEach(sentence => {
     const part = sentence.trim();
-
     if(!part) return;
 
     if((current+" "+part).length > maxLength && current) {
@@ -1499,7 +1356,6 @@ function splitForSpeech(text,maxLength=850) {
   });
 
   if(current.trim()) chunks.push(current.trim());
-
   return chunks;
 }
 
@@ -1508,10 +1364,7 @@ function stopVoice() {
   speechQueue = [];
   speechIndex = 0;
 
-  if("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-
+  if("speechSynthesis" in window) speechSynthesis.cancel();
   if($("speakBtn")) $("speakBtn").textContent = "▶ Listen to Story";
 }
 
@@ -1522,13 +1375,12 @@ function speakChunks(text,language,buttonId) {
   }
 
   stopVoice();
-
   speechQueue = splitForSpeech(text);
   speechIndex = 0;
   speechActive = true;
 
   const lang = language === "Hindi" ? "hi-IN" : "en-US";
-  const button = $(buttonId);
+  const button = buttonId ? $(buttonId) : null;
 
   function updateButton(value) {
     if(button) button.textContent = value;
@@ -1541,17 +1393,13 @@ function speakChunks(text,language,buttonId) {
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(
-      speechQueue[speechIndex]
-    );
-
+    const utterance = new SpeechSynthesisUtterance(speechQueue[speechIndex]);
     utterance.lang = lang;
     utterance.rate = 0.91;
     utterance.pitch = 1.02;
     utterance.volume = 1;
 
     const voices = speechSynthesis.getVoices();
-
     const preferredVoice = voices.find(v =>
       language === "Hindi"
         ? v.lang.toLowerCase().startsWith("hi")
@@ -1584,11 +1432,8 @@ function speakChunks(text,language,buttonId) {
     startWhenReady();
   } else {
     speechSynthesis.onvoiceschanged = startWhenReady;
-
     setTimeout(() => {
-      if(speechActive && speechIndex === 0) {
-        startWhenReady();
-      }
+      if(speechActive && speechIndex === 0) startWhenReady();
     },1500);
   }
 }
@@ -1609,9 +1454,7 @@ document.querySelectorAll("[data-speak]").forEach(button => {
   });
 });
 
-
-// ---------------- EVENT LISTENERS ----------------
-
+// EVENT LISTENERS
 $("investigateBtn").addEventListener("click",investigate);
 $("askBtn").addEventListener("click",askZayra);
 
@@ -1659,13 +1502,18 @@ document.querySelectorAll("[data-history]").forEach(button => {
   });
 });
 
-
-// ---------------- START ----------------
-
+// START
 renderSavedNotes();
 checkHealth();
 setInterval(checkHealth,60000);
 
 </script>
+
+<!-- EXTERNAL INTERACTIVE SYSTEM: LOAD AFTER ORIGINAL APP SCRIPT -->
+<script src="assets/js/hologram.js"></script>
+<script src="assets/js/animations.js"></script>
+<script src="assets/js/feature-effects.js"></script>
+<script src="assets/js/app.js"></script>
+
 </body>
 </html>
