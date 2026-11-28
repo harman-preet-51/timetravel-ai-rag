@@ -13,28 +13,17 @@
 
 <style>
 :root{
-  --bg:#080d19;
-  --panel:#111a2b;
-  --panel2:#152238;
-  --cyan:#51e5ef;
-  --purple:#a78bfa;
-  --gold:#e7bb70;
-  --text:#edf5ff;
-  --muted:#91a2ba;
-  --border:rgba(145,162,186,.17);
-  --green:#4ade80;
-  --red:#fb7185;
+  --bg:#080d19;--panel:#111a2b;--panel2:#152238;
+  --cyan:#51e5ef;--purple:#a78bfa;--gold:#e7bb70;
+  --text:#edf5ff;--muted:#91a2ba;--border:rgba(145,162,186,.17);
+  --green:#4ade80;--red:#fb7185;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:
-    radial-gradient(ellipse at 12% 5%,#51e5ef13,transparent 35%),
-    radial-gradient(ellipse at 90% 15%,#a78bfa13,transparent 35%),
-    var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(ellipse at 12% 5%,#51e5ef13,transparent 35%),
+  radial-gradient(ellipse at 90% 15%,#a78bfa13,transparent 35%),var(--bg);
+  color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;
 }
 body:before{
   content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
@@ -44,17 +33,14 @@ body:before{
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 header{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;padding:15px 5%;
-  border-bottom:1px solid var(--border);
-  background:#080d19ef;backdrop-filter:blur(18px)
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;padding:15px 5%;
+  border-bottom:1px solid var(--border);background:#080d19ef;backdrop-filter:blur(18px)
 }
 .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
 .logo{
-  width:42px;height:42px;border-radius:13px;
-  display:grid;place-items:center;font-size:22px;
-  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  font-size:22px;background:linear-gradient(135deg,var(--cyan),var(--purple));
   color:#08101d;box-shadow:0 0 25px #51e5ef35
 }
 .brand h1{font:700 17px 'Space Grotesk';letter-spacing:1px}
@@ -63,31 +49,25 @@ header{
 .dot{height:8px;width:8px;border-radius:50%;background:#f5b942}
 .dot.online{background:var(--green);box-shadow:0 0 10px var(--green)}
 nav{
-  position:relative;z-index:3;display:flex;gap:7px;
-  justify-content:center;flex-wrap:wrap;padding:13px 4%;
-  border-bottom:1px solid var(--border);background:#0b1220d9
+  position:relative;z-index:3;display:flex;gap:7px;justify-content:center;
+  flex-wrap:wrap;padding:13px 4%;border-bottom:1px solid var(--border);background:#0b1220d9
 }
 .nav-btn{
-  background:transparent;border:1px solid transparent;
-  color:var(--muted);padding:9px 13px;border-radius:10px;
-  font-size:12px;transition:.2s
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:9px 13px;border-radius:10px;font-size:12px;transition:.2s
 }
-.nav-btn:hover,.nav-btn.active{
-  color:var(--cyan);border-color:#51e5ef44;background:#51e5ef0c
-}
+.nav-btn:hover,.nav-btn.active{color:var(--cyan);border-color:#51e5ef44;background:#51e5ef0c}
 main{position:relative;z-index:1;max-width:1120px;margin:auto;padding:38px 20px 75px}
 .page{display:none;animation:appear .45s ease}
 .page.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .hero{text-align:center;margin:20px auto 25px;max-width:780px}
 .tag{
-  display:inline-block;padding:7px 14px;border:1px solid #51e5ef55;
-  color:var(--cyan);border-radius:30px;font-size:10px;
-  letter-spacing:2px;margin-bottom:18px;background:#51e5ef0c
+  display:inline-block;padding:7px 14px;border:1px solid #51e5ef55;color:var(--cyan);
+  border-radius:30px;font-size:10px;letter-spacing:2px;margin-bottom:18px;background:#51e5ef0c
 }
 .hero h2{
-  font:700 clamp(34px,6vw,58px) 'Space Grotesk';
-  line-height:1.12;margin-bottom:15px;
+  font:700 clamp(34px,6vw,58px) 'Space Grotesk';line-height:1.12;margin-bottom:15px;
   background:linear-gradient(90deg,#fff,var(--cyan),var(--purple));
   -webkit-background-clip:text;color:transparent
 }
@@ -96,27 +76,22 @@ main{position:relative;z-index:1;max-width:1120px;margin:auto;padding:38px 20px 
 .section-heading h2{font:700 27px 'Space Grotesk';margin-bottom:7px}
 .section-heading p{color:var(--muted);font-size:13px;line-height:1.7}
 .panel{
-  background:linear-gradient(145deg,#111b2d,#0e1727);
-  border:1px solid var(--border);border-radius:20px;
-  padding:25px;margin-bottom:19px;box-shadow:0 18px 55px #0002
+  background:linear-gradient(145deg,#111b2d,#0e1727);border:1px solid var(--border);
+  border-radius:20px;padding:25px;margin-bottom:19px;box-shadow:0 18px 55px #0002
 }
 .panel-title{font:600 17px 'Space Grotesk';margin-bottom:16px}
 label{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
 input,select,textarea{
   width:100%;background:#080f1e;border:1px solid var(--border);
-  border-radius:11px;color:var(--text);padding:14px;
-  font:13px 'DM Sans';outline:none;transition:.2s
+  border-radius:11px;color:var(--text);padding:14px;font:13px 'DM Sans';outline:none;transition:.2s
 }
-input:focus,select:focus,textarea:focus{
-  border-color:var(--cyan);box-shadow:0 0 0 3px #51e5ef15
-}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #51e5ef15}
 textarea{resize:vertical;min-height:115px;line-height:1.7}
 select option{background:#111a2b}
 .controls{display:grid;grid-template-columns:1fr 180px;gap:13px}
 .primary{
   border:0;border-radius:11px;padding:13px 19px;color:#07111e;
-  font:700 13px 'Space Grotesk';
-  background:linear-gradient(100deg,var(--cyan),#9cafff);
+  font:700 13px 'Space Grotesk';background:linear-gradient(100deg,var(--cyan),#9cafff);
   box-shadow:0 7px 25px #51e5ef20;transition:.2s
 }
 .primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px #51e5ef35}
@@ -135,11 +110,13 @@ select option{background:#111a2b}
 .chip:hover{border-color:var(--cyan);color:var(--cyan)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .feature{
-  text-align:left;padding:19px;border:1px solid var(--border);
-  border-radius:15px;background:#ffffff06;color:var(--text);
-  transition:.25s;min-height:130px
+  text-align:left;padding:19px;border:1px solid var(--border);border-radius:15px;
+  background:#ffffff06;color:var(--text);transition:.25s;min-height:130px
 }
-.feature:hover{transform:translateY(-5px);border-color:#51e5ef77;background:#51e5ef09;box-shadow:0 12px 30px #51e5ef12}
+.feature:hover{
+  transform:translateY(-5px);border-color:#51e5ef77;background:#51e5ef09;
+  box-shadow:0 12px 30px #51e5ef12
+}
 .feature .emoji{font-size:24px;margin-bottom:13px}
 .feature strong{display:block;font:600 14px 'Space Grotesk';margin-bottom:6px}
 .feature small{color:var(--muted);font-size:11px;line-height:1.6}
@@ -162,23 +139,20 @@ select option{background:#111a2b}
 .fact-box p{font-size:12px;color:#d4dced;line-height:1.7}
 .sources{display:grid;gap:9px;margin-top:14px}
 .source{
-  display:block;text-decoration:none;color:var(--text);
-  border:1px solid var(--border);background:#ffffff06;
-  padding:13px;border-radius:11px
+  display:block;text-decoration:none;color:var(--text);border:1px solid var(--border);
+  background:#ffffff06;padding:13px;border-radius:11px
 }
 .source strong{font-size:12px;display:block;margin-bottom:5px}
 .source small{font-size:10px;color:var(--cyan);overflow-wrap:anywhere}
 .source p{font-size:11px;color:#aebdd0;margin-top:7px;line-height:1.5}
 .error,.notice{
-  display:none;margin-top:15px;padding:13px;border-radius:11px;
-  background:#ef444415;border:1px solid #ef444455;color:#ffb5b5;
-  font-size:12px;line-height:1.6
+  display:none;margin-top:15px;padding:13px;border-radius:11px;background:#ef444415;
+  border:1px solid #ef444455;color:#ffb5b5;font-size:12px;line-height:1.6
 }
 .notice{background:#51e5ef0c;border-color:#51e5ef35;color:#a9eaf0}
 .chat-response{
-  display:none;margin-top:17px;padding:18px;border-radius:13px;
-  background:#51e5ef09;border:1px solid #51e5ef30;
-  line-height:1.8;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere
+  display:none;margin-top:17px;padding:18px;border-radius:13px;background:#51e5ef09;
+  border:1px solid #51e5ef30;line-height:1.8;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere
 }
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .form-grid .wide{grid-column:1/-1}
@@ -190,13 +164,12 @@ footer span{color:var(--cyan)}
 
 /* TIME PORTAL */
 .portal-stage{
-  width:min(100%,470px);height:330px;margin:0 auto 28px;
-  position:relative;display:grid;place-items:center;perspective:900px;isolation:isolate
+  width:min(100%,470px);height:330px;margin:0 auto 28px;position:relative;
+  display:grid;place-items:center;perspective:900px;isolation:isolate
 }
 .portal-glow{
-  position:absolute;width:220px;height:220px;border-radius:50%;
-  background:#51e5ef18;filter:blur(45px);
-  animation:portalGlow 4s ease-in-out infinite alternate
+  position:absolute;width:220px;height:220px;border-radius:50%;background:#51e5ef18;
+  filter:blur(45px);animation:portalGlow 4s ease-in-out infinite alternate
 }
 .portal-core{
   position:absolute;width:125px;height:125px;border-radius:50%;
@@ -204,18 +177,44 @@ footer span{color:var(--cyan)}
   box-shadow:0 0 25px #51e5ef99,0 0 75px #51e5ef55,inset 0 0 28px #a78bfa77;
   animation:corePulse 3s ease-in-out infinite
 }
-.portal-core:before{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #b7faff88;box-shadow:0 0 18px #51e5ef77,inset 0 0 20px #51e5ef66}
-.portal-ring{position:absolute;width:210px;height:210px;border-radius:50%;border:2px solid transparent;border-top-color:var(--cyan);border-bottom-color:#a78bfa;box-shadow:0 0 15px #51e5ef55,inset 0 0 15px #a78bfa22}
+.portal-core:before{
+  content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #b7faff88;
+  box-shadow:0 0 18px #51e5ef77,inset 0 0 20px #51e5ef66
+}
+.portal-ring{
+  position:absolute;width:210px;height:210px;border-radius:50%;border:2px solid transparent;
+  border-top-color:var(--cyan);border-bottom-color:#a78bfa;
+  box-shadow:0 0 15px #51e5ef55,inset 0 0 15px #a78bfa22
+}
 .portal-ring.ring-one{animation:spinRing 8s linear infinite}
-.portal-ring.ring-two{width:260px;height:260px;border-left-color:#51e5efaa;border-right-color:#a78bfaaa;border-top-color:transparent;border-bottom-color:transparent;animation:spinRingReverse 12s linear infinite}
-.portal-ring.ring-three{width:305px;height:170px;border:1px solid #e7bb7077;transform:rotateX(68deg);animation:orbitRing 7s linear infinite}
-.portal-ring.ring-four{width:320px;height:190px;border:1px dashed #51e5ef66;transform:rotateY(65deg);animation:orbitRingReverse 10s linear infinite}
+.portal-ring.ring-two{
+  width:260px;height:260px;border-left-color:#51e5efaa;border-right-color:#a78bfaaa;
+  border-top-color:transparent;border-bottom-color:transparent;animation:spinRingReverse 12s linear infinite
+}
+.portal-ring.ring-three{
+  width:305px;height:170px;border:1px solid #e7bb7077;transform:rotateX(68deg);
+  animation:orbitRing 7s linear infinite
+}
+.portal-ring.ring-four{
+  width:320px;height:190px;border:1px dashed #51e5ef66;transform:rotateY(65deg);
+  animation:orbitRingReverse 10s linear infinite
+}
 .portal-orbit{position:absolute;width:330px;height:330px;border-radius:50%;border:1px solid #51e5ef20;animation:spinRing 25s linear infinite}
-.portal-orbit:before,.portal-orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.portal-orbit:before,.portal-orbit:after{
+  content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 14px var(--cyan)
+}
 .portal-orbit:before{top:28px;left:50%}
 .portal-orbit:after{bottom:38px;right:40px;background:var(--purple);box-shadow:0 0 14px var(--purple)}
-.portal-particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#b9faff;box-shadow:0 0 12px #51e5ef;animation:particleFloat 5s ease-in-out infinite}
-.portal-label{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#8da9c6;font:600 10px 'Space Grotesk';letter-spacing:4px;text-shadow:0 0 12px #51e5ef66;animation:labelPulse 2.5s ease-in-out infinite}
+.portal-particle{
+  position:absolute;width:4px;height:4px;border-radius:50%;background:#b9faff;
+  box-shadow:0 0 12px #51e5ef;animation:particleFloat 5s ease-in-out infinite
+}
+.portal-label{
+  position:absolute;bottom:0;left:0;right:0;text-align:center;color:#8da9c6;
+  font:600 10px 'Space Grotesk';letter-spacing:4px;text-shadow:0 0 12px #51e5ef66;
+  animation:labelPulse 2.5s ease-in-out infinite
+}
 .portal-stage.activating .portal-ring.ring-one{animation-duration:1.1s}
 .portal-stage.activating .portal-ring.ring-two{animation-duration:1.5s}
 .portal-stage.activating .portal-core{animation:coreActivate .9s ease-in-out infinite alternate}
@@ -233,14 +232,12 @@ footer span{color:var(--cyan)}
 
 /* CINEMATIC HISTORY MEDIA */
 .history-cinema{
-  position:relative;overflow:hidden;border-radius:19px;
-  background:linear-gradient(130deg,#102b49,#192449,#34265a);
-  padding:22px;margin-bottom:19px;border:1px solid #7eeaff35;
+  position:relative;overflow:hidden;border-radius:19px;background:linear-gradient(130deg,#102b49,#192449,#34265a);
+  padding:22px;margin-bottom:19px;border:1px solid #7eeaff35
 }
 .history-cinema:before{
   content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;
-  border-radius:50%;background:#51e5ef25;filter:blur(45px);
-  animation:cinemaGlow 5s ease-in-out infinite alternate
+  border-radius:50%;background:#51e5ef25;filter:blur(45px);animation:cinemaGlow 5s ease-in-out infinite alternate
 }
 @keyframes cinemaGlow{to{transform:translate(-80px,90px) scale(1.4)}}
 .cinema-top{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -266,11 +263,9 @@ footer span{color:var(--cyan)}
 .quiz-question:last-child{border-bottom:0}
 .quiz-question strong{color:var(--cyan)}
 .quiz-print-title{display:none}
-
 @media print{
   body.print-quiz-mode *{visibility:hidden!important}
-  body.print-quiz-mode #quizOutputPanel,
-  body.print-quiz-mode #quizOutputPanel *{visibility:visible!important}
+  body.print-quiz-mode #quizOutputPanel,body.print-quiz-mode #quizOutputPanel *{visibility:visible!important}
   body.print-quiz-mode #quizOutputPanel{
     display:block!important;position:absolute;left:0;top:0;width:100%;
     background:white!important;color:black!important;border:0!important;box-shadow:none!important
@@ -282,7 +277,6 @@ footer span{color:var(--cyan)}
   body.print-quiz-mode .quiz-question{color:black!important;border-color:#ddd!important}
   body.print-quiz-mode .quiz-question strong{color:#111!important}
 }
-
 @media(max-width:760px){
   header{padding:13px 4%}
   nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
@@ -292,15 +286,12 @@ footer span{color:var(--cyan)}
   .media-gallery{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:520px){
-  .brand h1{font-size:14px}.brand p{font-size:8px}
-  .status{font-size:9px}
+  .brand h1{font-size:14px}.brand p{font-size:8px}.status{font-size:9px}
   .controls,.form-grid{grid-template-columns:1fr}
   .form-grid .wide{grid-column:auto}
-  .panel{padding:18px}
-  .hero h2{font-size:37px}
+  .panel{padding:18px}.hero h2{font-size:37px}
   .grid{grid-template-columns:1fr 1fr;gap:9px}
-  .feature{padding:14px;min-height:120px}
-  .feature strong{font-size:12px}
+  .feature{padding:14px;min-height:120px}.feature strong{font-size:12px}
   .portal-stage{height:290px;transform:scale(.85);margin-top:-15px;margin-bottom:0}
   .media-gallery{grid-template-columns:1fr 1fr}
   .media-card img,.media-placeholder{height:120px}
@@ -314,6 +305,7 @@ footer span{color:var(--cyan)}
 <link rel="stylesheet" href="assets/css/hologram.css">
 <link rel="stylesheet" href="assets/css/animations.css">
 <link rel="stylesheet" href="assets/css/profile.css">
+<link rel="stylesheet" href="assets/css/cinematic.css">
 </head>
 
 <body>
@@ -338,7 +330,6 @@ footer span{color:var(--cyan)}
 </nav>
 
 <main>
-
 <section class="page active" id="page-home">
   <section class="hero">
     <div class="tag">✦ YOUR PERSONAL AI KNOWLEDGE UNIVERSE</div>
@@ -390,7 +381,6 @@ footer span{color:var(--cyan)}
     <h2>History Explorer 🌍</h2>
     <p>Investigate historical events, collect evidence and explore visual references.</p>
   </div>
-
   <section class="panel">
     <div class="panel-title">⌛ Start Your Investigation</div>
     <div class="controls">
@@ -427,7 +417,6 @@ footer span{color:var(--cyan)}
       </div>
       <div class="video-sources" id="historyVideos"></div>
     </section>
-
     <section class="panel">
       <div class="result-heading"><h3 id="resultTitle">Historical Investigation</h3><span class="pill" id="evidenceBadge">Evidence collected</span></div>
       <div class="output" id="storyContent"></div>
@@ -438,13 +427,11 @@ footer span{color:var(--cyan)}
       </div>
       <div class="fact-box"><h4>✦ A SURPRISING HISTORICAL DETAIL</h4><p id="surpriseFact"></p></div>
     </section>
-
     <section class="panel">
       <div class="panel-title">📚 Historical Evidence & Sources</div>
       <p class="mode-description">Open the original sources and verify historical claims wherever possible.</p>
       <div class="sources" id="sourcesList"></div>
     </section>
-
     <section class="panel">
       <div class="panel-title">🔎 Ask Zayra — History Guide</div>
       <p class="mode-description">Ask a follow-up question without restarting the investigation.</p>
@@ -592,8 +579,8 @@ footer span{color:var(--cyan)}
     <div class="panel hidden" id="careerOutputPanel"><div class="panel-title">Your Career Roadmap</div><div class="output" id="careerOutput"></div><div class="output-actions"><button class="secondary" data-copy="careerOutput">Copy Roadmap</button><button class="secondary" data-speak="careerOutput">🔊 Listen</button></div></div>
   </section>
 </section>
-
 </main>
+
 <footer>TIME TRAVEL AI <span>✦</span> Explore the Past. Understand the Present. Create the Future.</footer>
 
 <script>
@@ -710,10 +697,8 @@ function safeExternalLink(url){
 async function loadHistoryMedia(eventName){
   const gallery=$("historyGallery"),status=$("mediaStatus"),videos=$("historyVideos");
   if(!gallery||!status||!videos)return;
-  gallery.innerHTML="";
-  videos.innerHTML="";
+  gallery.innerHTML="";videos.innerHTML="";
   status.textContent="SEARCHING VISUAL ARCHIVES...";
-
   const videoLinks=[
     ["▶ YouTube videos",`https://www.youtube.com/results?search_query=${encodeURIComponent(eventName+" historical documentary")}`],
     ["🎞 Internet Archive",`https://archive.org/search?query=${encodeURIComponent(eventName+" documentary")}`],
@@ -722,7 +707,6 @@ async function loadHistoryMedia(eventName){
   videoLinks.forEach(([label,url])=>{
     const a=document.createElement("a");a.href=safeExternalLink(url);a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;videos.appendChild(a);
   });
-
   try{
     const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+
       encodeURIComponent(eventName+" filetype:bitmap")+
@@ -732,16 +716,13 @@ async function loadHistoryMedia(eventName){
     const data=await response.json();
     const pages=Object.values(data.query?.pages||{});
     if(!pages.length)throw new Error("No matching images found");
-
     pages.slice(0,9).forEach(page=>{
-      const info=page.imageinfo?.[0];
-      const imageUrl=info?.thumburl||info?.url;
+      const info=page.imageinfo?.[0],imageUrl=info?.thumburl||info?.url;
       if(!imageUrl)return;
       const card=document.createElement("div");card.className="media-card";
       const img=document.createElement("img");img.src=imageUrl;img.alt=page.title||eventName;img.loading="lazy";
       img.onerror=()=>{img.style.display="none";};
-      const p=document.createElement("p");
-      const link=document.createElement("a");
+      const p=document.createElement("p"),link=document.createElement("a");
       link.href=safeExternalLink(info.descriptionurl||"https://commons.wikimedia.org/");
       link.target="_blank";link.rel="noopener noreferrer";
       link.textContent=(page.title||"Historical image").replace(/^File:/,"")+" ↗";
@@ -787,7 +768,6 @@ async function investigate(){
     currentResearchId=research.research_id;currentSources=research.sources||[];
     if(!currentResearchId)throw new Error("No research session was returned by the backend.");
     setProgress(65,"Evidence collected. Preparing investigation...",3);
-
     const question=`Investigate the historical event "${event}" in detail using the collected evidence.
 
 Create a clear, engaging, scene-by-scene historical documentary narration.
@@ -802,11 +782,9 @@ Create a clear, engaging, scene-by-scene historical documentary narration.
 8. One surprising evidence-supported historical fact.
 
 Use engaging narration but do not invent facts, quotations, statistics or eyewitness accounts. Distinguish confirmed facts from disputed claims. Use the requested language.`;
-
     const result=await apiRequest("/api/ask",{
       event,research_id:currentResearchId,question,language,mode:"investigation"
     },{timeout:150000,retries:1});
-
     if(progressTimer)clearInterval(progressTimer);
     currentStory=result.answer||"No investigation was returned.";
     currentSources=result.sources||currentSources;
@@ -887,13 +865,9 @@ $("notesBtn").addEventListener("click",()=>{
 
 /* QUIZ — UP TO 100 QUESTIONS AND FIVE FORMATS */
 $("quizBtn").addEventListener("click",()=>{
-  const topic=$("quizTopic").value.trim();
-  const count=Number($("quizCount").value);
-  const difficulty=$("quizDifficulty").value;
-  const type=$("quizType").value;
-  const language=$("quizLanguage").value;
+  const topic=$("quizTopic").value.trim(),count=Number($("quizCount").value);
+  const difficulty=$("quizDifficulty").value,type=$("quizType").value,language=$("quizLanguage").value;
   if(!topic){showError("quizError","Please enter a subject or topic.");return;}
-
   const typeInstructions={
     "MCQ":"Every question must have four options A, B, C and D. Clearly mark the correct answer and explain it briefly.",
     "True/False":"Each statement must be answered True or False. Give the correct answer and a brief explanation.",
@@ -901,7 +875,6 @@ $("quizBtn").addEventListener("click",()=>{
     "Match the Following":"Create matching exercises with Column A and Column B. Give the correct matching pairs and a brief explanation.",
     "Mixed":"Distribute questions across MCQ, True/False, Fill in the Blanks and Match the Following. Clearly label each question type."
   };
-
   const prompt=`Create exactly ${count} questions for a ${difficulty} level quiz about "${topic}".
 
 QUESTION FORMAT: ${type}
@@ -916,13 +889,11 @@ REQUIREMENTS:
 - Do not skip question numbers.
 - Respond in ${language}.
 - If this is a 100-question quiz, keep each question concise but meaningful.`;
-
   $("quizPrintDetails").textContent=`Topic: ${topic} | Difficulty: ${difficulty} | Type: ${type} | Questions: ${count}`;
   $("quizMeta").innerHTML="";
   [`${count} Questions`,difficulty,type,language].forEach(value=>{
     const span=document.createElement("span");span.textContent=value;$("quizMeta").appendChild(span);
   });
-
   runTutor({
     mode:"quiz",question:prompt,topic,language,level:difficulty,detail:"Detailed",
     buttonId:"quizBtn",errorId:"quizError",panelId:"quizOutputPanel",outputId:"quizOutput",
@@ -1125,8 +1096,11 @@ setInterval(checkHealth,60000);
 <script src="assets/js/app.js"></script>
 <script src="assets/js/profile.js"></script>
 
-<!-- New cinematic experience and Zayra chat -->
+<!-- Experience and Zayra -->
 <script src="assets/js/experience.js"></script>
+
+<!-- Cinematic Time Travel Experience -->
+<script src="assets/js/cinematic.js"></script>
 
 </body>
 </html>
