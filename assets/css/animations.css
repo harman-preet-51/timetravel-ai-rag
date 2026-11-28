@@ -1,0 +1,330 @@
+
+/* ==========================================
+   TIMETRAVEL AI — GLOBAL ANIMATION ENGINE
+   ========================================== */
+
+:root {
+  --anim-cyan: #19dff5;
+  --anim-blue: #398bff;
+  --anim-purple: #a78bfa;
+}
+
+/* Smooth page transitions */
+.page {
+  animation: pageEnter .65s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Animated virtual-world background */
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(25,223,245,.10), transparent 25%),
+    radial-gradient(circle at 85% 75%, rgba(167,139,250,.10), transparent 28%),
+    radial-gradient(circle at 50% 45%, rgba(57,139,255,.06), transparent 35%);
+  animation: worldGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes worldGlow {
+  0% {
+    opacity: .55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Floating cards */
+.feature-card,
+.card,
+.panel {
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.feature-card:hover,
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(25,223,245,.13);
+}
+
+/* Feature icon animation */
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .4s ease, filter .4s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: translateY(-5px) rotate(-8deg) scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(25,223,245,.65));
+}
+
+/* Portal continuous movement */
+.portal-stage {
+  animation: portalBreathing 5s ease-in-out infinite;
+}
+
+.portal-ring {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.portal-ring.ring-one {
+  animation: portalRotate 18s linear infinite;
+}
+
+.portal-ring.ring-two {
+  animation: portalRotateReverse 13s linear infinite;
+}
+
+.portal-ring.ring-three {
+  animation: portalRotate 24s linear infinite;
+}
+
+.portal-ring.ring-four {
+  animation: portalRotateReverse 30s linear infinite;
+}
+
+@keyframes portalRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes portalRotateReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes portalBreathing {
+  0%, 100% { filter: brightness(.9); }
+  50% { filter: brightness(1.3); }
+}
+
+/* Portal activation */
+.portal-stage.activating {
+  animation: portalLaunch 1.8s ease-in-out infinite;
+}
+
+.portal-stage.activating .portal-ring {
+  animation-duration: 2s !important;
+}
+
+.portal-stage.activating .portal-glow {
+  animation: portalFlash .8s ease-in-out infinite alternate;
+}
+
+.portal-stage.activating .portal-core {
+  animation: portalCorePulse .8s ease-in-out infinite alternate;
+}
+
+@keyframes portalLaunch {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes portalFlash {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@keyframes portalCorePulse {
+  from { transform: scale(.85); filter: brightness(1); }
+  to { transform: scale(1.2); filter: brightness(1.8); }
+}
+
+/* Portal particles */
+.portal-particle {
+  animation: portalParticleFloat 4s ease-in-out infinite;
+}
+
+.portal-particle:nth-of-type(2n) {
+  animation-delay: .7s;
+}
+
+.portal-particle:nth-of-type(3n) {
+  animation-delay: 1.4s;
+}
+
+@keyframes portalParticleFloat {
+  0%, 100% {
+    opacity: .25;
+    transform: translateY(12px) scale(.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-16px) scale(1.35);
+  }
+}
+
+/* Buttons */
+button,
+.btn {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    filter .25s ease;
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+button:active,
+.btn:active {
+  transform: scale(.96);
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(25,223,245,.12);
+}
+
+/* Loading animation */
+.loading,
+.loader {
+  animation: loadingPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+
+/* Floating holographic labels */
+.hologram-label {
+  animation: labelFloat 3s ease-in-out infinite;
+}
+
+@keyframes labelFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Quiz correct answer */
+.correct,
+.answer-correct {
+  animation: correctPop .45s ease;
+}
+
+@keyframes correctPop {
+  0% { transform: scale(.94); }
+  65% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Quiz wrong answer */
+.incorrect,
+.answer-wrong {
+  animation: wrongShake .35s ease;
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Science atom animation */
+.atom-icon {
+  animation: atomFloat 4s ease-in-out infinite;
+}
+
+@keyframes atomFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-8px) rotate(12deg); }
+}
+
+/* Study and book animation */
+.book-icon {
+  animation: bookFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes bookFloat {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-8px); }
+}
+
+/* Notes page animation */
+.note-page {
+  animation: noteAppear .5s ease both;
+}
+
+@keyframes noteAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+/* Glowing status indicator */
+.status-dot {
+  animation: statusBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes statusBlink {
+  0%, 100% { opacity: .4; box-shadow: 0 0 0 transparent; }
+  50% { opacity: 1; box-shadow: 0 0 12px var(--anim-cyan); }
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
