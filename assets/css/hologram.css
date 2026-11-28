@@ -1,0 +1,378 @@
+
+/* =========================================
+   TIMETRAVEL AI — ZAYRA HOLOGRAM SYSTEM
+   Human-like holographic face and projection
+========================================= */
+
+:root {
+  --zayra-cyan: #19dff5;
+  --zayra-blue: #398bff;
+  --zayra-purple: #a78bfa;
+  --zayra-glow: rgba(25, 223, 245, .65);
+}
+
+/* Main hologram container */
+.zayra-hologram {
+  position: relative;
+  width: min(100%, 390px);
+  height: 440px;
+  margin: 25px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  perspective: 1000px;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 55%,
+      rgba(25, 223, 245, .13),
+      rgba(57, 139, 255, .07) 38%,
+      transparent 72%);
+}
+
+/* Ambient holographic light */
+.zayra-hologram::before {
+  content: "";
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  background: var(--zayra-glow);
+  filter: blur(100px);
+  opacity: .25;
+  animation: zayraAmbient 4s ease-in-out infinite alternate;
+}
+
+/* Projection rings */
+.zayra-rings {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(25, 223, 245, .3);
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px rgba(25, 223, 245, .12),
+    inset 0 0 20px rgba(25, 223, 245, .08);
+  animation: zayraRotate 16s linear infinite;
+}
+
+.zayra-rings::before,
+.zayra-rings::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px dashed rgba(57, 139, 255, .4);
+  border-radius: 50%;
+}
+
+.zayra-rings::after {
+  inset: 34px;
+  border-style: solid;
+  border-color: rgba(167, 139, 250, .25);
+  animation: zayraRotateReverse 12s linear infinite;
+}
+
+/* Human-like holographic face */
+.zayra-face {
+  position: relative;
+  width: 180px;
+  height: 235px;
+  z-index: 3;
+  transform-style: preserve-3d;
+  animation: zayraFloat 4s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 8px rgba(25, 223, 245, .8))
+    drop-shadow(0 0 24px rgba(57, 139, 255, .45));
+}
+
+/* Head silhouette */
+.zayra-head {
+  position: absolute;
+  top: 8px;
+  left: 22px;
+  width: 136px;
+  height: 175px;
+  border: 2px solid rgba(75, 229, 255, .9);
+  border-radius: 48% 48% 45% 45% / 38% 38% 58% 58%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(25, 223, 245, .12) 0px,
+      rgba(25, 223, 245, .12) 1px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(
+      145deg,
+      rgba(25, 223, 245, .20),
+      rgba(57, 139, 255, .09) 55%,
+      rgba(167, 139, 250, .17)
+    );
+  box-shadow:
+    inset 0 0 30px rgba(25, 223, 245, .25),
+    0 0 25px rgba(25, 223, 245, .25);
+  overflow: hidden;
+}
+
+/* Face scan line */
+.zayra-head::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(110, 245, 255, .8),
+    transparent
+  );
+  filter: blur(5px);
+  animation: zayraScan 3s linear infinite;
+}
+
+/* Eyes */
+.zayra-eye {
+  position: absolute;
+  top: 75px;
+  width: 27px;
+  height: 10px;
+  border-bottom: 3px solid #9cf8ff;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(25, 223, 245, .7);
+  animation: zayraBlink 5s infinite;
+}
+
+.zayra-eye.left {
+  left: 37px;
+}
+
+.zayra-eye.right {
+  right: 37px;
+}
+
+/* Nose */
+.zayra-nose {
+  position: absolute;
+  top: 83px;
+  left: 50%;
+  width: 13px;
+  height: 29px;
+  transform: translateX(-50%);
+  border-right: 1px solid rgba(110, 245, 255, .75);
+  border-bottom: 1px solid rgba(110, 245, 255, .5);
+  border-radius: 0 0 8px 0;
+}
+
+/* Mouth */
+.zayra-mouth {
+  position: absolute;
+  top: 132px;
+  left: 50%;
+  width: 30px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-bottom: 2px solid #a7faff;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(25, 223, 245, .5);
+}
+
+/* Speaking animation */
+.zayra-hologram.speaking .zayra-mouth {
+  height: 16px;
+  animation: zayraTalk .22s ease-in-out infinite alternate;
+}
+
+/* Holographic shoulders and upper body */
+.zayra-body {
+  position: absolute;
+  z-index: 2;
+  bottom: 5px;
+  left: 50%;
+  width: 260px;
+  height: 155px;
+  transform: translateX(-50%);
+  border: 2px solid rgba(25, 223, 245, .55);
+  border-bottom: 0;
+  border-radius: 130px 130px 0 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(25, 223, 245, .10) 0px,
+      rgba(25, 223, 245, .10) 1px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(25, 223, 245, .18),
+      rgba(57, 139, 255, .05)
+    );
+  box-shadow:
+    0 -10px 35px rgba(25, 223, 245, .16),
+    inset 0 12px 30px rgba(25, 223, 245, .12);
+  opacity: .85;
+}
+
+/* Floating particles */
+.zayra-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.zayra-particles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #83f7ff;
+  box-shadow: 0 0 12px 3px rgba(25, 223, 245, .8);
+  animation: zayraParticle 4s ease-in-out infinite;
+}
+
+.zayra-particles span:nth-child(1) { left: 15%; top: 35%; }
+.zayra-particles span:nth-child(2) { left: 80%; top: 24%; animation-delay: .8s; }
+.zayra-particles span:nth-child(3) { left: 23%; top: 72%; animation-delay: 1.5s; }
+.zayra-particles span:nth-child(4) { left: 75%; top: 67%; animation-delay: 2s; }
+.zayra-particles span:nth-child(5) { left: 50%; top: 12%; animation-delay: 1s; }
+.zayra-particles span:nth-child(6) { left: 89%; top: 48%; animation-delay: 2.5s; }
+.zayra-particles span:nth-child(7) { left: 10%; top: 55%; animation-delay: .4s; }
+.zayra-particles span:nth-child(8) { left: 60%; top: 85%; animation-delay: 1.8s; }
+
+/* Projection base */
+.zayra-base {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: 150px;
+  height: 15px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(25, 223, 245, .5);
+  filter: blur(12px);
+  box-shadow: 0 0 30px 10px rgba(25, 223, 245, .18);
+}
+
+/* Name and status */
+.zayra-identity {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  text-align: center;
+  color: #168ba8;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.zayra-status {
+  display: block;
+  margin-top: 5px;
+  color: #3a9db7;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* Listening mode */
+.zayra-hologram.listening .zayra-rings {
+  animation-duration: 3s;
+  box-shadow:
+    0 0 30px rgba(25, 223, 245, .4),
+    inset 0 0 25px rgba(25, 223, 245, .2);
+}
+
+.zayra-hologram.listening .zayra-head {
+  box-shadow:
+    inset 0 0 40px rgba(25, 223, 245, .4),
+    0 0 35px rgba(25, 223, 245, .6);
+}
+
+/* Thinking mode */
+.zayra-hologram.thinking .zayra-rings {
+  animation-duration: 2s;
+}
+
+.zayra-hologram.thinking .zayra-head {
+  animation: zayraThink 1.5s ease-in-out infinite alternate;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .zayra-hologram {
+    height: 390px;
+  }
+
+  .zayra-face {
+    transform: scale(.88);
+  }
+
+  .zayra-body {
+    width: 220px;
+    height: 125px;
+  }
+
+  .zayra-rings {
+    width: 225px;
+    height: 225px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .zayra-hologram *,
+  .zayra-hologram::before {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Animations */
+@keyframes zayraFloat {
+  0%, 100% { transform: translateY(0) rotateY(-3deg); }
+  50% { transform: translateY(-12px) rotateY(3deg); }
+}
+
+@keyframes zayraRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes zayraRotateReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes zayraScan {
+  0% { top: -20%; }
+  100% { top: 110%; }
+}
+
+@keyframes zayraParticle {
+  0%, 100% { opacity: .2; transform: translateY(12px) scale(.7); }
+  50% { opacity: 1; transform: translateY(-18px) scale(1.4); }
+}
+
+@keyframes zayraAmbient {
+  from { opacity: .15; transform: scale(.8); }
+  to { opacity: .4; transform: scale(1.2); }
+}
+
+@keyframes zayraBlink {
+  0%, 45%, 48%, 100% { transform: scaleY(1); }
+  46%, 47% { transform: scaleY(.12); }
+}
+
+@keyframes zayraTalk {
+  from { height: 4px; width: 24px; }
+  to { height: 17px; width: 34px; }
+}
+
+@keyframes zayraThink {
+  from { filter: brightness(.8); }
+  to { filter: brightness(1.5); }
+}
