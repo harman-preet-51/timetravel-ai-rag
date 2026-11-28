@@ -4,316 +4,639 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d19">
-<title>TimeTravel AI — Historical Evidence Explorer</title>
+<title>TimeTravel AI | Historical Evidence Explorer</title>
+<meta name="description" content="Travel through history with AI-powered historical research and evidence exploration.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--bg:#080d19;--panel:#111a2b;--text:#f3f6ff;--muted:#9baac4;--cyan:#55e5e8;--purple:#9c83ff;--border:rgba(255,255,255,.1);--green:#7df0bd}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17274b,transparent 42%),radial-gradient(ellipse at 90% 20%,#241743,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
-header{height:76px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#080d19e8;backdrop-filter:blur(16px);z-index:5}
-.logo{font:700 21px 'Space Grotesk';letter-spacing:-1px}.logo span{color:var(--cyan)}.logo small{display:block;font:10px 'DM Sans';color:var(--muted);letter-spacing:2px;margin-top:3px}
-.status{font-size:12px;color:var(--green);background:#12352f;padding:9px 14px;border-radius:30px}
-main{max-width:1100px;margin:auto;padding:55px 22px 80px}
-.hero{text-align:center;margin-bottom:38px}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:11px;font-weight:700}
-h1{font:700 clamp(36px,6vw,65px)/1.08 'Space Grotesk';margin:18px 0}
-h1 span{background:linear-gradient(90deg,var(--cyan),#a58bff);background-clip:text;color:transparent}
-.hero p{color:var(--muted);max-width:650px;margin:auto;line-height:1.7}
-.searchbox{max-width:850px;margin:35px auto 20px;background:#111a2bf2;border:1px solid #55e5e84a;padding:23px;border-radius:20px;box-shadow:0 15px 60px #0005}
-label{display:block;color:#c4d1e6;font-size:12px;margin-bottom:9px;font-weight:700}
-input,select{width:100%;background:#0b1424;border:1px solid var(--border);border-radius:10px;padding:14px;color:white;font:14px 'DM Sans';outline:none}
-input:focus,select:focus{border-color:var(--cyan)}
-.controls{display:grid;grid-template-columns:1fr 200px;gap:12px}
-button{border:0;border-radius:10px;padding:14px 20px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
-button:hover{transform:translateY(-2px);filter:brightness(1.12)}
-button:disabled{opacity:.5;cursor:wait}
-.primary{background:linear-gradient(100deg,var(--cyan),#9b8aff);color:#07121e}
-.secondary{background:#25344d;color:white;border:1px solid var(--border)}
-.searchbtn{width:100%;margin-top:14px;font-size:15px}
-.examples{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px auto}
-.chip{border:1px solid var(--border);color:#b9c8df;background:#111a2b;border-radius:30px;padding:8px 13px;font-size:12px}
-#status{text-align:center;color:var(--cyan);font-size:13px;min-height:24px;margin:15px}
-.progress{display:none;max-width:680px;margin:18px auto;background:#111a2b;border:1px solid #55e5e84a;border-radius:16px;padding:20px}
-.progress-title{font:600 16px 'Space Grotesk';margin-bottom:12px;color:var(--cyan)}
-.progress-step{padding:9px 0;color:#8292ad;font-size:13px;border-bottom:1px solid #ffffff0c}
-.progress-step.active{color:#fff}.progress-step.done{color:var(--green)}
-.progress-bar{height:5px;background:#26344b;border-radius:8px;margin-top:14px;overflow:hidden}
+:root {
+  --bg:#080d19;
+  --panel:#111a2b;
+  --panel2:#152238;
+  --cyan:#51e5ef;
+  --purple:#a78bfa;
+  --text:#edf5ff;
+  --muted:#91a2ba;
+  --border:rgba(145,162,186,.17);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:
+    radial-gradient(ellipse at 15% 10%,rgba(81,229,239,.10),transparent 35%),
+    radial-gradient(ellipse at 85% 20%,rgba(167,139,250,.12),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;
+  background-image:radial-gradient(#91a2ba 1px,transparent 1px);
+  background-size:35px 35px;
+}
+header{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 7%;border-bottom:1px solid var(--border);
+  background:rgba(8,13,25,.8);backdrop-filter:blur(15px);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:43px;height:43px;border-radius:14px;
+  display:grid;place-items:center;font-size:23px;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#08101d;box-shadow:0 0 25px #51e5ef35;
+}
+.brand h1{font:700 19px 'Space Grotesk';letter-spacing:1px}
+.brand p{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.status{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.dot{height:8px;width:8px;border-radius:50%;background:#f5b942}
+.dot.online{background:#4ade80;box-shadow:0 0 10px #4ade80}
+main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:55px 22px 80px}
+.hero{text-align:center;margin-bottom:38px}
+.tag{
+  display:inline-block;padding:7px 14px;border:1px solid #51e5ef55;
+  color:var(--cyan);border-radius:30px;font-size:11px;
+  letter-spacing:2px;margin-bottom:20px;background:#51e5ef0c
+}
+.hero h2{
+  font:700 clamp(34px,6vw,57px) 'Space Grotesk';
+  line-height:1.12;margin-bottom:15px;
+  background:linear-gradient(90deg,#fff,var(--cyan),var(--purple));
+  -webkit-background-clip:text;color:transparent
+}
+.hero p{color:var(--muted);font-size:15px;line-height:1.7;max-width:650px;margin:auto}
+.panel{
+  background:linear-gradient(145deg,#111b2d,#0e1727);
+  border:1px solid var(--border);border-radius:22px;
+  padding:27px;margin-bottom:22px;
+  box-shadow:0 18px 55px #0003
+}
+.panel-title{font:600 17px 'Space Grotesk';margin-bottom:17px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:9px}
+input,select,textarea{
+  width:100%;background:#080f1e;border:1px solid var(--border);
+  border-radius:12px;color:var(--text);padding:15px;
+  font:14px 'DM Sans';outline:none;transition:.2s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #51e5ef15}
+.controls{display:grid;grid-template-columns:1fr 175px;gap:14px}
+.examples{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.chip{
+  border:1px solid var(--border);background:#ffffff08;color:#b9c8dc;
+  border-radius:30px;padding:8px 12px;font-size:11px;cursor:pointer;
+  transition:.2s
+}
+.chip:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.primary{
+  border:0;border-radius:12px;padding:15px 22px;
+  color:#07111e;font:700 14px 'Space Grotesk';cursor:pointer;
+  background:linear-gradient(100deg,var(--cyan),#9cafff);
+  box-shadow:0 7px 25px #51e5ef25;transition:.2s
+}
+.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px #51e5ef40}
+.primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.investigate-btn{width:100%;margin-top:20px}
+.progress-wrap{display:none;margin-top:25px}
+.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}
+.progress-track{height:6px;background:#ffffff12;border-radius:20px;overflow:hidden}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .5s}
-.results{display:none;max-width:950px;margin:32px auto}
-.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.result-head h2{font:600 25px 'Space Grotesk';margin:0}
-.tag{font-size:11px;color:var(--cyan);background:#12303c;padding:7px 11px;border-radius:30px}
-.card{background:linear-gradient(145deg,#131e32,#101827);border:1px solid var(--border);border-radius:17px;padding:23px;margin:14px 0}
-.card h3{font:600 18px 'Space Grotesk';margin:0 0 13px}
-.story{font-size:15px;line-height:1.9;color:#d5deed;white-space:pre-wrap;overflow-wrap:anywhere}
-.avatarrow{display:flex;align-items:center;gap:16px}
-.avatar{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b4f8ff,#6158b5 55%,#17213d 75%);display:grid;place-items:center;font-size:34px;box-shadow:0 0 30px #55e5e855;flex-shrink:0}
-.avatar.speaking{animation:talk .55s infinite alternate}
-@keyframes talk{to{transform:scale(1.07);box-shadow:0 0 45px #9c83ff}}
-.voicebuttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-.notice{color:#aab8cc;font-size:12px;line-height:1.7}
-.fact{border:1px solid #9c83ff66;background:linear-gradient(120deg,#251b43,#14253c);border-radius:15px;padding:22px;margin:15px 0}
-.fact-label{font-size:11px;letter-spacing:2px;color:#c0aaff;font-weight:700}
-.fact h3{font:600 21px 'Space Grotesk';margin:12px 0}
-.source{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--border);align-items:flex-start}
-.source a{color:var(--cyan);text-decoration:none;font-weight:600}
-.source p{font-size:12px;color:var(--muted);margin:5px 0;line-height:1.6}
-.num{color:var(--purple);font-weight:700}
-.loader{display:inline-block;width:15px;height:15px;border:2px solid #456;border-top-color:var(--cyan);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:7px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.footer{text-align:center;color:#64738d;font-size:12px;margin-top:60px;line-height:2}
-.answer{display:none;margin-top:16px;padding:18px;border-radius:12px;background:#0b1424;border:1px solid var(--border);white-space:pre-wrap;line-height:1.85;color:#e3eafa;overflow-wrap:anywhere}
-.questionrow{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
-.error{color:#ff9d9d}
-@media(max-width:650px){header{padding:0 18px}.controls,.questionrow{grid-template-columns:1fr}main{padding-top:35px}.searchbox{padding:17px}}
+.steps{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.step{font-size:10px;color:#667991}
+.step.active{color:var(--cyan)}
+#results{display:none;animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.result-heading{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.result-heading h3{font:600 22px 'Space Grotesk'}
+.pill{font-size:11px;color:var(--cyan);border:1px solid #51e5ef44;padding:7px 11px;border-radius:30px}
+.story{
+  white-space:pre-wrap;line-height:1.9;color:#dce7f5;
+  font-size:14px;overflow-wrap:anywhere
+}
+.story h3{color:var(--cyan)}
+.story-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.secondary{
+  padding:11px 16px;border-radius:10px;background:#ffffff09;
+  border:1px solid var(--border);color:var(--text);cursor:pointer;
+  font:500 12px 'DM Sans'
+}
+.secondary:hover{border-color:var(--cyan);color:var(--cyan)}
+.fact-box{
+  border:1px solid #a78bfa55;background:#a78bfa0c;
+  padding:20px;border-radius:15px;margin-top:20px
+}
+.fact-box h4{color:var(--purple);font:600 14px 'Space Grotesk';margin-bottom:9px}
+.fact-box p{font-size:13px;color:#d4dced;line-height:1.7}
+.sources{display:grid;gap:10px;margin-top:15px}
+.source{
+  display:block;text-decoration:none;color:var(--text);
+  border:1px solid var(--border);background:#ffffff06;
+  padding:14px;border-radius:12px;transition:.2s
+}
+.source:hover{border-color:var(--cyan);background:#51e5ef09}
+.source strong{font-size:13px;display:block;margin-bottom:5px}
+.source small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.source p{font-size:12px;color:#aebdd0;margin-top:7px;line-height:1.5}
+.chat-area{margin-top:20px}
+.chat-area textarea{min-height:85px;resize:vertical;margin-bottom:12px}
+.chat-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#chatResponse{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#51e5ef09;border:1px solid #51e5ef30;line-height:1.8;font-size:13px;white-space:pre-wrap}
+.error{
+  display:none;margin-top:18px;padding:15px;border-radius:12px;
+  background:#ef444415;border:1px solid #ef444455;color:#ffb5b5;
+  font-size:13px;line-height:1.6
+}
+footer{text-align:center;padding:25px;color:#687990;font-size:11px;border-top:1px solid var(--border)}
+footer span{color:var(--cyan)}
+@media(max-width:650px){
+ header{padding:16px 5%}.brand h1{font-size:15px}.brand p{font-size:8px}
+ main{padding:38px 15px 60px}.panel{padding:20px}
+ .controls{grid-template-columns:1fr}.hero h2{font-size:37px}
+ .status{font-size:10px}
+}
 </style>
 </head>
+
 <body>
 <header>
-<div class="logo">⏳ TIME<span>TRAVEL</span> AI<small>HISTORICAL EVIDENCE EXPLORER</small></div>
-<div class="status" id="systemStatus">● CONNECTING</div>
+  <div class="brand">
+    <div class="logo">⌛</div>
+    <div>
+      <h1>TIME TRAVEL AI</h1>
+      <p>HISTORICAL EVIDENCE EXPLORER</p>
+    </div>
+  </div>
+  <div class="status"><span class="dot" id="healthDot"></span><span id="healthText">Connecting to AI...</span></div>
 </header>
+
 <main>
-<section class="hero">
-<div class="eyebrow">YOUR PORTAL THROUGH TIME</div>
-<h1>History is not a story.<br><span>It's an investigation.</span></h1>
-<p>Travel into the past. Discover historical evidence, explore different accounts and listen to history come alive through Zayra.</p>
-</section>
+  <section class="hero">
+    <div class="tag">✦ EXPLORE THE PAST WITH AI</div>
+    <h2>History Has A Story.<br>Let's Discover It.</h2>
+    <p>Travel through time, investigate historical events, explore real-world evidence and uncover the stories hidden behind history.</p>
+  </section>
 
-<section class="searchbox">
-<label for="event">WHICH HISTORICAL EVENT DO YOU WANT TO INVESTIGATE?</label>
-<div class="controls">
-<input id="event" value="Jallianwala Bagh Massacre 1919" placeholder="Enter a historical event...">
-<select id="language">
-<option value="English">English narration</option>
-<option value="Hindi">हिन्दी में सुनें</option>
-</select>
-</div>
-<button class="primary searchbtn" id="searchBtn" onclick="investigate()">✦ START HISTORICAL INVESTIGATION</button>
-</section>
+  <section class="panel">
+    <div class="panel-title">🌍 Start Your Historical Investigation</div>
+    <div class="controls">
+      <div>
+        <label for="eventInput">WHAT EVENT DO YOU WANT TO INVESTIGATE?</label>
+        <input id="eventInput" value="Jallianwala Bagh Massacre 1919" placeholder="Enter a historical event...">
+      </div>
+      <div>
+        <label for="language">NARRATION LANGUAGE</label>
+        <select id="language">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+        </select>
+      </div>
+    </div>
 
-<div class="examples">
-<button class="chip" onclick="setEvent('Jallianwala Bagh Massacre 1919')">Jallianwala Bagh · 1919</button>
-<button class="chip" onclick="setEvent('Indian Independence 1947')">Indian Independence · 1947</button>
-<button class="chip" onclick="setEvent('French Revolution 1789')">French Revolution · 1789</button>
-<button class="chip" onclick="setEvent('World War II')">World War II</button>
-</div>
+    <div class="examples">
+      <button class="chip" data-event="Jallianwala Bagh Massacre 1919">Jallianwala Bagh 1919</button>
+      <button class="chip" data-event="Indian Independence 1947">Indian Independence 1947</button>
+      <button class="chip" data-event="French Revolution 1789">French Revolution 1789</button>
+      <button class="chip" data-event="World War II">World War II</button>
+      <button class="chip" data-event="Ancient Indus Valley Civilization">Indus Valley Civilization</button>
+    </div>
 
-<div id="status" aria-live="polite"></div>
-<div class="progress" id="investigationSteps">
-<div class="progress-title">⏳ ZAYRA'S LIVE INVESTIGATION</div>
-<div class="progress-step" id="step1">🔎 Searching historical records with DuckDuckGo...</div>
-<div class="progress-step" id="step2">📚 Extracting source pages and evidence...</div>
-<div class="progress-step" id="step3">🧠 Asking Qwen AI to investigate evidence...</div>
-<div class="progress-step" id="step4">✨ Preparing your historical story...</div>
-<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-</div>
+    <button class="primary investigate-btn" id="investigateBtn">⌛ START INVESTIGATION</button>
 
-<section class="results" id="results">
-<div class="result-head"><h2 id="resultTitle">Historical Investigation</h2><span class="tag">LIVE AI RESEARCH</span></div>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-text"><span id="progressMessage">Preparing investigation...</span><span id="progressPercent">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="steps">
+        <span class="step" id="step1">01 · Searching history</span>
+        <span class="step" id="step2">02 · Collecting evidence</span>
+        <span class="step" id="step3">03 · AI investigation</span>
+        <span class="step" id="step4">04 · Building story</span>
+      </div>
+    </div>
+    <div class="error" id="errorBox"></div>
+  </section>
 
-<div class="card">
-<div class="avatarrow">
-<div class="avatar" id="avatar">🧑‍🚀</div>
-<div><h3 style="margin:0 0 6px">ZAYRA · YOUR HISTORY STORYTELLER</h3><div class="notice" id="voiceStatus">Ready to bring history to life.</div></div>
-</div>
-<div class="voicebuttons">
-<button class="primary" onclick="speakStory()">▶ Listen to the story</button>
-<button class="secondary" onclick="stopStory()">■ Stop narration</button>
-</div>
-<p class="notice">Voice quality depends on the English or Hindi voices available in your browser/device.</p>
-</div>
+  <section id="results">
+    <section class="panel">
+      <div class="result-heading">
+        <h3 id="resultTitle">Historical Investigation</h3>
+        <span class="pill" id="evidenceBadge">Evidence collected</span>
+      </div>
+      <div class="story" id="storyContent"></div>
 
-<div class="card"><h3>◈ THE STORY BEHIND HISTORY</h3><div class="story" id="story"></div></div>
+      <div class="story-actions">
+        <button class="primary" id="speakBtn">▶ Listen to Story</button>
+        <button class="secondary" id="stopBtn">■ Stop Voice</button>
+        <button class="secondary" id="copyBtn">▣ Copy Story</button>
+      </div>
 
-<div class="fact">
-<div class="fact-label">✦ ZAYRA'S SURPRISE DISCOVERY</div>
-<h3 id="factTitle">One more thing to discover</h3>
-<p class="story" id="factText"></p>
-</div>
+      <div class="fact-box">
+        <h4>✦ A SURPRISING HISTORICAL DETAIL</h4>
+        <p id="surpriseFact">Discovering an interesting detail...</p>
+      </div>
+    </section>
 
-<div class="card"><h3>⌕ RESEARCH SOURCES & EVIDENCE</h3><div id="sources"></div></div>
+    <section class="panel">
+      <div class="panel-title">📚 Historical Evidence & Sources</div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.7">
+        Explore the web sources collected during this investigation. Sources are provided for further reading and verification.
+      </p>
+      <div class="sources" id="sourcesList"></div>
+    </section>
 
-<div class="card">
-<h3>✦ ASK ZAYRA A FOLLOW-UP QUESTION</h3>
-<p class="notice">Ask about causes, eyewitness accounts, disagreements between sources or historical impact.</p>
-<div class="questionrow">
-<input id="question" placeholder="e.g. What do different accounts say about the event?">
-<button class="primary" id="askBtn" onclick="askZayra()">Ask Zayra</button>
-</div>
-<div class="answer" id="answer"></div>
-</div>
-<p class="notice">Research is retrieved automatically from the web. AI answers use retrieved passages but do not independently authenticate historical claims. Inspect the linked sources.</p>
-</section>
-
-<div class="footer">TIME TRAVEL AI · HISTORICAL EVIDENCE EXPLORER<br>Don't just learn history. Investigate it.</div>
+    <section class="panel">
+      <div class="panel-title">🔎 Ask Zayra — Your History Guide</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:15px;line-height:1.6">
+        Have another question? Continue investigating this historical event with AI.
+      </p>
+      <div class="chat-area">
+        <textarea id="questionInput" placeholder="Ask anything about this historical event..."></textarea>
+        <div class="chat-row">
+          <button class="primary" id="askBtn">Ask Zayra →</button>
+          <span id="askStatus" style="font-size:11px;color:var(--muted)"></span>
+        </div>
+        <div id="chatResponse"></div>
+      </div>
+    </section>
+  </section>
 </main>
 
+<footer>TIME TRAVEL AI <span>✦</span> Explore the past. Understand the present.</footer>
+
 <script>
-const API_BASE="https://timetravel-ai-backend-31j8.onrender.com";
-const $=id=>document.getElementById(id);
-let currentEvent="",currentLanguage="English",currentStory="",isSpeaking=false;
+const API_BASE = "https://timetravel-ai-backend-31j8.onrender.com";
 
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function setStatus(msg,loading=false,error=false){
-$("status").innerHTML=(loading?'<span class="loader"></span>':"")+(error?'<span class="error">⚠ '+escapeHtml(msg)+'</span>':msg);
-}
-function setEvent(v){$("event").value=v;investigate()}
-function updateStep(n,p){
-for(let i=1;i<=4;i++){
-$("step"+i).classList.toggle("active",i===n);
-$("step"+i).classList.toggle("done",i<n);
-}
-$("progressFill").style.width=p+"%";
+let currentResearchId = null;
+let currentEvent = "";
+let currentStory = "";
+let currentSources = [];
+let progressTimer = null;
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  })[char]);
 }
 
-async function api(path,payload){
-const response=await fetch(API_BASE+path,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(payload)
+function setProgress(percent, message, activeStep) {
+  $("progressFill").style.width = percent + "%";
+  $("progressPercent").textContent = percent + "%";
+  $("progressMessage").textContent = message;
+
+  for (let i = 1; i <= 4; i++) {
+    $("step" + i).classList.toggle("active", i <= activeStep);
+  }
+}
+
+function showError(message) {
+  $("errorBox").style.display = "block";
+  $("errorBox").textContent = message;
+}
+
+function hideError() {
+  $("errorBox").style.display = "none";
+}
+
+async function apiRequest(path, body = null) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 120000);
+
+  try {
+    const response = await fetch(API_BASE + path, {
+      method: body ? "POST" : "GET",
+      headers: body ? {"Content-Type":"application/json"} : {},
+      body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal
+    });
+
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("The server returned an invalid response. Please try again.");
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || data.message || `Server error (${response.status})`);
+    }
+
+    if (data.success === false) {
+      throw new Error(data.error || data.message || "The request could not be completed.");
+    }
+
+    return data;
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error("The request took too long. Render may be waking up. Please try again.");
+    }
+    if (error instanceof TypeError) {
+      throw new Error("Could not connect to the backend. Check your internet connection and try again.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function checkHealth() {
+  try {
+    const data = await apiRequest("/api/health");
+    $("healthDot").classList.add("online");
+    $("healthText").textContent = data.ai_configured ? "AI Backend Online" : "Backend Online · AI key missing";
+  } catch {
+    $("healthDot").classList.remove("online");
+    $("healthText").textContent = "Backend unavailable";
+  }
+}
+
+function extractFact(text) {
+  const paragraphs = text.split(/\n+/).map(p => p.trim()).filter(p => p.length > 65);
+  const useful = paragraphs.find(p =>
+    /surpris|interest|remark|fact|detail|unusual|however|despite|although/i.test(p)
+  );
+  return (useful || paragraphs[1] || paragraphs[0] || "Explore the investigation above to discover more historical details.").slice(0, 500);
+}
+
+function displaySources(sources) {
+  const container = $("sourcesList");
+  container.innerHTML = "";
+
+  if (!Array.isArray(sources) || sources.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);font-size:12px">No source links were returned by the research service.</p>';
+    return;
+  }
+
+  sources.forEach((source, index) => {
+    const title = source.title || source.name || `Historical Source ${index + 1}`;
+    const url = source.url || source.link || "";
+    const snippet = source.snippet || source.description || "";
+
+    const item = document.createElement("div");
+    item.className = "source";
+
+    const heading = document.createElement("strong");
+    heading.textContent = `${index + 1}. ${title}`;
+    item.appendChild(heading);
+
+    if (url) {
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          const link = document.createElement("a");
+          link.href = parsed.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = parsed.hostname + " ↗";
+          link.style.cssText = "font-size:11px;color:var(--cyan);text-decoration:none";
+          item.appendChild(link);
+        }
+      } catch {}
+    }
+
+    if (snippet) {
+      const description = document.createElement("p");
+      description.textContent = snippet;
+      item.appendChild(description);
+    }
+
+    container.appendChild(item);
+  });
+}
+
+async function investigate() {
+  const event = $("eventInput").value.trim();
+  const language = $("language").value;
+
+  if (!event) {
+    showError("Please enter a historical event first.");
+    $("eventInput").focus();
+    return;
+  }
+
+  stopStory();
+  hideError();
+
+  currentResearchId = null;
+  currentEvent = event;
+  currentStory = "";
+  currentSources = [];
+
+  $("results").style.display = "none";
+  $("progressWrap").style.display = "block";
+  $("investigateBtn").disabled = true;
+  $("investigateBtn").textContent = "INVESTIGATION IN PROGRESS...";
+
+  let simulatedProgress = 5;
+  setProgress(5, "Connecting to historical research engine...", 1);
+
+  progressTimer = setInterval(() => {
+    simulatedProgress = Math.min(simulatedProgress + 2, 88);
+    const step = simulatedProgress < 30 ? 1 : simulatedProgress < 55 ? 2 : simulatedProgress < 80 ? 3 : 4;
+    const messages = [
+      "Searching historical records...",
+      "Collecting available web evidence...",
+      "AI is examining the evidence...",
+      "Preparing your historical story..."
+    ];
+    setProgress(simulatedProgress, messages[step - 1], step);
+  }, 1100);
+
+  try {
+    // STEP 1: Collect research sources
+    const research = await apiRequest("/api/research", {event});
+
+    currentResearchId = research.research_id || null;
+    currentSources = research.sources || [];
+
+    if (!currentResearchId) {
+      throw new Error("Research completed but no research session ID was returned. Please check the backend app.py deployment.");
+    }
+
+    setProgress(65, "Research collected. Asking AI to investigate...", 3);
+
+    // STEP 2: Ask AI to build the investigation
+    const prompt = `Investigate "${event}" in depth using the collected historical evidence.
+
+Create an engaging, detailed historical investigation with these sections:
+1. Entering the Past — set the historical scene.
+2. The Historical Story — explain what happened in chronological order.
+3. Evidence Investigation — discuss available evidence and sources.
+4. Different Historical Accounts — explain differing perspectives where relevant.
+5. What We Still Don't Know — identify uncertainties and disputed claims.
+6. Final Historical Verdict — provide a balanced conclusion.
+7. One Surprising Historical Detail — share an interesting fact supported by the available evidence.
+
+Be accurate, engaging and easy to understand. Clearly distinguish established facts from disputed claims. Do not invent sources, quotations, statistics or events. If evidence is limited, say so. Respond in ${language}.`;
+
+    const result = await apiRequest("/api/ask", {
+      event,
+      research_id: currentResearchId,
+      question: prompt,
+      language
+    });
+
+    if (progressTimer) clearInterval(progressTimer);
+
+    currentStory = result.answer || "The AI did not return a story. Please try again.";
+    currentSources = result.sources || currentSources;
+
+    $("resultTitle").textContent = event;
+    $("evidenceBadge").textContent =
+      `${result.evidence_used ?? research.evidence_count ?? 0} evidence sections used`;
+
+    $("storyContent").textContent = currentStory;
+    $("surpriseFact").textContent = extractFact(currentStory);
+    displaySources(currentSources);
+
+    $("chatResponse").style.display = "none";
+    $("questionInput").value = "";
+
+    $("results").style.display = "block";
+    setProgress(100, "Historical investigation completed!", 4);
+
+    setTimeout(() => {
+      $("results").scrollIntoView({behavior:"smooth", block:"start"});
+    }, 250);
+
+  } catch (error) {
+    if (progressTimer) clearInterval(progressTimer);
+    showError("Investigation failed: " + error.message);
+    setProgress(0, "Investigation could not be completed.", 1);
+  } finally {
+    $("investigateBtn").disabled = false;
+    $("investigateBtn").textContent = "⌛ START INVESTIGATION";
+  }
+}
+
+async function askZayra() {
+  const question = $("questionInput").value.trim();
+  if (!question) {
+    $("questionInput").focus();
+    $("askStatus").textContent = "Enter a question first.";
+    return;
+  }
+
+  if (!currentResearchId) {
+    $("askStatus").textContent = "Please run an investigation first.";
+    return;
+  }
+
+  const button = $("askBtn");
+  button.disabled = true;
+  button.textContent = "Thinking...";
+  $("askStatus").textContent = "Zayra is examining the evidence...";
+  $("chatResponse").style.display = "none";
+
+  try {
+    const result = await apiRequest("/api/ask", {
+      event: currentEvent,
+      research_id: currentResearchId,
+      question,
+      language: $("language").value
+    });
+
+    $("chatResponse").textContent = result.answer || "No answer received.";
+    $("chatResponse").style.display = "block";
+    $("askStatus").textContent = "Answer generated successfully.";
+
+    if (result.sources) {
+      currentSources = result.sources;
+      displaySources(currentSources);
+    }
+
+    $("chatResponse").scrollIntoView({behavior:"smooth", block:"nearest"});
+  } catch (error) {
+    $("askStatus").textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Ask Zayra →";
+  }
+}
+
+function speakStory() {
+  if (!currentStory) return;
+
+  if (!("speechSynthesis" in window)) {
+    alert("Your browser does not support voice narration. Please use Chrome.");
+    return;
+  }
+
+  stopStory();
+
+  const utterance = new SpeechSynthesisUtterance(currentStory);
+  const language = $("language").value;
+  utterance.lang = language === "Hindi" ? "hi-IN" : "en-US";
+  utterance.rate = 0.91;
+  utterance.pitch = 1.02;
+  utterance.volume = 1;
+
+  const voices = speechSynthesis.getVoices();
+  const preferred = voices.find(v =>
+    language === "Hindi"
+      ? v.lang.toLowerCase().startsWith("hi")
+      : v.lang.toLowerCase().startsWith("en")
+  );
+
+  if (preferred) utterance.voice = preferred;
+
+  utterance.onstart = () => {
+    $("speakBtn").textContent = "🔊 Speaking...";
+  };
+  utterance.onend = () => {
+    $("speakBtn").textContent = "▶ Listen to Story";
+  };
+  utterance.onerror = () => {
+    $("speakBtn").textContent = "▶ Listen to Story";
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+function stopStory() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  $("speakBtn").textContent = "▶ Listen to Story";
+}
+
+async function copyStory() {
+  if (!currentStory) return;
+  try {
+    await navigator.clipboard.writeText(currentStory);
+    $("copyBtn").textContent = "✓ Copied!";
+    setTimeout(() => $("copyBtn").textContent = "▣ Copy Story", 1800);
+  } catch {
+    alert("Copy is not available in this browser.");
+  }
+}
+
+$("investigateBtn").addEventListener("click", investigate);
+$("askBtn").addEventListener("click", askZayra);
+$("speakBtn").addEventListener("click", speakStory);
+$("stopBtn").addEventListener("click", stopStory);
+$("copyBtn").addEventListener("click", copyStory);
+
+$("eventInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") investigate();
 });
-let data;
-try{data=await response.json()}catch(e){throw Error("Backend returned an unreadable response.")}
-if(!response.ok)throw Error(data.error||"Request failed: "+response.status);
-return data;
-}
 
-async function checkBackend(){
-try{
-const r=await fetch(API_BASE+"/api/health");
-if(!r.ok)throw Error();
-const d=await r.json();
-if(d.status!=="healthy")throw Error();
-$("systemStatus").textContent=d.ai_configured?"● AI SYSTEM ONLINE":"● BACKEND ONLINE";
-$("systemStatus").style.color=d.ai_configured?"var(--green)":"#ffd27d";
-}catch(e){
-$("systemStatus").textContent="● CONNECTION ISSUE";
-$("systemStatus").style.color="#ff9d9d";
-}
-}
-
-async function investigate(){
-const event=$("event").value.trim();
-currentLanguage=$("language").value;
-if(!event){setStatus("Please enter a historical event.",false,true);return}
-stopStory();
-currentEvent=event;
-$("results").style.display="none";
-$("investigationSteps").style.display="block";
-$("searchBtn").disabled=true;
-$("answer").style.display="none";
-updateStep(1,10);
-setStatus("Zayra is searching historical records...",true);
-
-try{
-const research=await api("/api/research",{event});
-if(!research.success||!research.sources?.length)throw Error("No usable source pages were extracted. Try another event.");
-
-updateStep(2,45);
-setStatus("Found "+research.source_count+" sources. Qwen is examining evidence...",true);
-updateStep(3,65);
-
-const question="Create a complete, engaging historical investigation of this event. Explain its background, chronological sequence, key people, impact, important evidence, compare different source accounts, identify disagreements and separate established facts from uncertain claims. Use only the supplied source evidence. Include an interesting discovery if supported. Write in "+currentLanguage+". Use clear headings and cite source titles inline.";
-
-const result=await api("/api/ask",{
-event:event,
-question:question,
-language:currentLanguage
+$("questionInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    askZayra();
+  }
 });
-if(!result.success||!result.answer)throw Error("AI did not return an answer.");
 
-updateStep(4,100);
-currentStory=result.answer;
-$("resultTitle").textContent=event;
-$("story").textContent=currentStory;
-$("factText").textContent=extractFact(currentStory);
-$("factTitle").textContent=currentLanguage==="Hindi"?"एक दिलचस्प खोज":"A detail worth discovering";
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    $("eventInput").value = chip.dataset.event;
+    $("eventInput").focus();
+  });
+});
 
-$("sources").innerHTML=research.sources.map((s,i)=>`
-<div class="source">
-<div class="num">${String(i+1).padStart(2,"0")}</div>
-<div>
-<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)} ↗</a>
-<p>Retrieved webpage · Open the original source to inspect its evidence.</p>
-</div>
-</div>`).join("");
-
-$("results").style.display="block";
-$("investigationSteps").style.display="none";
-$("voiceStatus").textContent="Zayra is ready to tell your story.";
-setStatus("✦ Investigation complete — "+research.source_count+" sources retrieved and "+result.evidence_used+" evidence passages used.");
-$("results").scrollIntoView({behavior:"smooth"});
-
-}catch(error){
-$("investigationSteps").style.display="none";
-setStatus(error.message||"Something went wrong. Please try again.",false,true);
-}finally{
-$("searchBtn").disabled=false;
-}
-}
-
-function extractFact(text){
-const lines=text.split(/\n+/).map(x=>x.trim()).filter(x=>x&&!x.startsWith("#"));
-const candidate=lines.find(x=>/did you know|surprising|lesser-known|interestingly|not widely known|रोचक|दिलचस्प|कम ज्ञात/i.test(x));
-return candidate?candidate.replace(/^[-*# ]+/,""):lines.slice(-2).join(" ").slice(0,650)||"Explore the linked sources to discover more details.";
-}
-
-async function askZayra(){
-const question=$("question").value.trim();
-if(!question){$("answer").textContent="Please enter a question.";$("answer").style.display="block";return}
-const button=$("askBtn");
-button.disabled=true;
-button.textContent="Thinking...";
-$("answer").style.display="block";
-$("answer").textContent="Zayra is checking the retrieved evidence...";
-try{
-const result=await api("/api/ask",{event:currentEvent,question:question,language:currentLanguage});
-$("answer").textContent=result.answer||"No answer returned.";
-}catch(e){
-$("answer").textContent="Unable to answer: "+e.message;
-}finally{
-button.disabled=false;
-button.textContent="Ask Zayra";
-}
-}
-
-function speakStory(){
-if(!currentStory){setStatus("First investigate a historical event.");return}
-if(!("speechSynthesis"in window)){setStatus("Your browser does not support speech narration.",false,true);return}
-speechSynthesis.cancel();
-const utterance=new SpeechSynthesisUtterance(currentStory.slice(0,12000));
-utterance.lang=currentLanguage==="Hindi"?"hi-IN":"en-IN";
-utterance.rate=.94;
-utterance.pitch=1.07;
-utterance.volume=1;
-const voices=speechSynthesis.getVoices();
-const voice=currentLanguage==="Hindi"
-?voices.find(v=>v.lang.toLowerCase().startsWith("hi"))
-:(voices.find(v=>v.lang.toLowerCase()==="en-in")||voices.find(v=>v.lang.toLowerCase().startsWith("en")));
-if(voice)utterance.voice=voice;
-utterance.onstart=()=>{
-$("avatar").classList.add("speaking");
-$("voiceStatus").textContent="Zayra is telling your historical story...";
-isSpeaking=true;
-};
-utterance.onend=finishSpeech;
-utterance.onerror=finishSpeech;
-speechSynthesis.speak(utterance);
-}
-function finishSpeech(){
-isSpeaking=false;
-$("avatar").classList.remove("speaking");
-$("voiceStatus").textContent="Narration complete. Ready for another journey.";
-}
-function stopStory(){
-if("speechSynthesis"in window)speechSynthesis.cancel();
-finishSpeech();
-}
-
-$("question").addEventListener("keydown",e=>{if(e.key==="Enter")askZayra()});
-$("event").addEventListener("keydown",e=>{if(e.key==="Enter")investigate()});
-checkBackend();
+checkHealth();
+setInterval(checkHealth, 60000);
 </script>
 </body>
 </html>
