@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>TimeTravel AI — Historical Evidence Explorer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080d19;--panel:#111a2b;--text:#f3f6ff;--muted:#9baac4;--cyan:#55e5e8;--purple:#9c83ff;--border:rgba(255,255,255,.1);--green:#7df0bd}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17274b,transparent 42%),radial-gradient(ellipse at 90% 20%,#241743,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#080d19e8;backdrop-filter:blur(16px);z-index:5}
+.logo{font:700 21px 'Space Grotesk';letter-spacing:-1px}.logo span{color:var(--cyan)}.logo small{display:block;font:10px 'DM Sans';color:var(--muted);letter-spacing:2px;margin-top:3px}
+.status{font-size:12px;color:var(--green);background:#12352f;padding:9px 14px;border-radius:30px}
+main{max-width:1100px;margin:auto;padding:55px 22px 80px}
+.hero{text-align:center;margin-bottom:38px}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:11px;font-weight:700}
+h1{font:700 clamp(36px,6vw,65px)/1.08 'Space Grotesk';margin:18px 0}
+h1 span{background:linear-gradient(90deg,var(--cyan),#a58bff);background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:650px;margin:auto;line-height:1.7}
+.searchbox{max-width:850px;margin:35px auto 20px;background:#111a2bf2;border:1px solid #55e5e84a;padding:23px;border-radius:20px;box-shadow:0 15px 60px #0005}
+label{display:block;color:#c4d1e6;font-size:12px;margin-bottom:9px;font-weight:700}
+input,select{width:100%;background:#0b1424;border:1px solid var(--border);border-radius:10px;padding:14px;color:white;font:14px 'DM Sans';outline:none}
+input:focus,select:focus{border-color:var(--cyan)}
+.controls{display:grid;grid-template-columns:1fr 200px;gap:12px}
+button{border:0;border-radius:10px;padding:14px 20px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+button:disabled{opacity:.5;cursor:wait}
+.primary{background:linear-gradient(100deg,var(--cyan),#9b8aff);color:#07121e}
+.secondary{background:#25344d;color:white;border:1px solid var(--border)}
+.searchbtn{width:100%;margin-top:14px;font-size:15px}
+.examples{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px auto}
+.chip{border:1px solid var(--border);color:#b9c8df;background:#111a2b;border-radius:30px;padding:8px 13px;font-size:12px}
+#status{text-align:center;color:var(--cyan);font-size:13px;min-height:24px;margin:15px}
+.progress{display:none;max-width:680px;margin:18px auto;background:#111a2b;border:1px solid #55e5e84a;border-radius:16px;padding:20px}
+.progress-title{font:600 16px 'Space Grotesk';margin-bottom:12px;color:var(--cyan)}
+.progress-step{padding:9px 0;color:#8292ad;font-size:13px;border-bottom:1px solid #ffffff0c}
+.progress-step.active{color:#fff}.progress-step.done{color:var(--green)}
+.progress-bar{height:5px;background:#26344b;border-radius:8px;margin-top:14px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .5s}
+.results{display:none;max-width:950px;margin:32px auto}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.result-head h2{font:600 25px 'Space Grotesk';margin:0}
+.tag{font-size:11px;color:var(--cyan);background:#12303c;padding:7px 11px;border-radius:30px}
+.card{background:linear-gradient(145deg,#131e32,#101827);border:1px solid var(--border);border-radius:17px;padding:23px;margin:14px 0}
+.card h3{font:600 18px 'Space Grotesk';margin:0 0 13px}
+.story{font-size:15px;line-height:1.9;color:#d5deed;white-space:pre-wrap;overflow-wrap:anywhere}
+.avatarrow{display:flex;align-items:center;gap:16px}
+.avatar{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b4f8ff,#6158b5 55%,#17213d 75%);display:grid;place-items:center;font-size:34px;box-shadow:0 0 30px #55e5e855;flex-shrink:0}
+.avatar.speaking{animation:talk .55s infinite alternate}
+@keyframes talk{to{transform:scale(1.07);box-shadow:0 0 45px #9c83ff}}
+.voicebuttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.notice{color:#aab8cc;font-size:12px;line-height:1.7}
+.fact{border:1px solid #9c83ff66;background:linear-gradient(120deg,#251b43,#14253c);border-radius:15px;padding:22px;margin:15px 0}
+.fact-label{font-size:11px;letter-spacing:2px;color:#c0aaff;font-weight:700}
+.fact h3{font:600 21px 'Space Grotesk';margin:12px 0}
+.source{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--border);align-items:flex-start}
+.source a{color:var(--cyan);text-decoration:none;font-weight:600}
+.source p{font-size:12px;color:var(--muted);margin:5px 0;line-height:1.6}
+.num{color:var(--purple);font-weight:700}
+.loader{display:inline-block;width:15px;height:15px;border:2px solid #456;border-top-color:var(--cyan);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer{text-align:center;color:#64738d;font-size:12px;margin-top:60px;line-height:2}
+.answer{display:none;margin-top:16px;padding:18px;border-radius:12px;background:#0b1424;border:1px solid var(--border);white-space:pre-wrap;line-height:1.85;color:#e3eafa;overflow-wrap:anywhere}
+.questionrow{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
+.error{color:#ff9d9d}
+@media(max-width:650px){header{padding:0 18px}.controls,.questionrow{grid-template-columns:1fr}main{padding-top:35px}.searchbox{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⏳ TIME<span>TRAVEL</span> AI<small>HISTORICAL EVIDENCE EXPLORER</small></div>
+<div class="status" id="systemStatus">● CONNECTING</div>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow">YOUR PORTAL THROUGH TIME</div>
+<h1>History is not a story.<br><span>It's an investigation.</span></h1>
+<p>Travel into the past. Discover historical evidence, explore different accounts and listen to history come alive through Zayra.</p>
+</section>
+
+<section class="searchbox">
+<label for="event">WHICH HISTORICAL EVENT DO YOU WANT TO INVESTIGATE?</label>
+<div class="controls">
+<input id="event" value="Jallianwala Bagh Massacre 1919" placeholder="Enter a historical event...">
+<select id="language">
+<option value="English">English narration</option>
+<option value="Hindi">हिन्दी में सुनें</option>
+</select>
+</div>
+<button class="primary searchbtn" id="searchBtn" onclick="investigate()">✦ START HISTORICAL INVESTIGATION</button>
+</section>
+
+<div class="examples">
+<button class="chip" onclick="setEvent('Jallianwala Bagh Massacre 1919')">Jallianwala Bagh · 1919</button>
+<button class="chip" onclick="setEvent('Indian Independence 1947')">Indian Independence · 1947</button>
+<button class="chip" onclick="setEvent('French Revolution 1789')">French Revolution · 1789</button>
+<button class="chip" onclick="setEvent('World War II')">World War II</button>
+</div>
+
+<div id="status" aria-live="polite"></div>
+<div class="progress" id="investigationSteps">
+<div class="progress-title">⏳ ZAYRA'S LIVE INVESTIGATION</div>
+<div class="progress-step" id="step1">🔎 Searching historical records with DuckDuckGo...</div>
+<div class="progress-step" id="step2">📚 Extracting source pages and evidence...</div>
+<div class="progress-step" id="step3">🧠 Asking Qwen AI to investigate evidence...</div>
+<div class="progress-step" id="step4">✨ Preparing your historical story...</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<section class="results" id="results">
+<div class="result-head"><h2 id="resultTitle">Historical Investigation</h2><span class="tag">LIVE AI RESEARCH</span></div>
+
+<div class="card">
+<div class="avatarrow">
+<div class="avatar" id="avatar">🧑‍🚀</div>
+<div><h3 style="margin:0 0 6px">ZAYRA · YOUR HISTORY STORYTELLER</h3><div class="notice" id="voiceStatus">Ready to bring history to life.</div></div>
+</div>
+<div class="voicebuttons">
+<button class="primary" onclick="speakStory()">▶ Listen to the story</button>
+<button class="secondary" onclick="stopStory()">■ Stop narration</button>
+</div>
+<p class="notice">Voice quality depends on the English or Hindi voices available in your browser/device.</p>
+</div>
+
+<div class="card"><h3>◈ THE STORY BEHIND HISTORY</h3><div class="story" id="story"></div></div>
+
+<div class="fact">
+<div class="fact-label">✦ ZAYRA'S SURPRISE DISCOVERY</div>
+<h3 id="factTitle">One more thing to discover</h3>
+<p class="story" id="factText"></p>
+</div>
+
+<div class="card"><h3>⌕ RESEARCH SOURCES & EVIDENCE</h3><div id="sources"></div></div>
+
+<div class="card">
+<h3>✦ ASK ZAYRA A FOLLOW-UP QUESTION</h3>
+<p class="notice">Ask about causes, eyewitness accounts, disagreements between sources or historical impact.</p>
+<div class="questionrow">
+<input id="question" placeholder="e.g. What do different accounts say about the event?">
+<button class="primary" id="askBtn" onclick="askZayra()">Ask Zayra</button>
+</div>
+<div class="answer" id="answer"></div>
+</div>
+<p class="notice">Research is retrieved automatically from the web. AI answers use retrieved passages but do not independently authenticate historical claims. Inspect the linked sources.</p>
+</section>
+
+<div class="footer">TIME TRAVEL AI · HISTORICAL EVIDENCE EXPLORER<br>Don't just learn history. Investigate it.</div>
+</main>
+
+<script>
+const API_BASE="https://timetravel-ai-backend-31j8.onrender.com";
+const $=id=>document.getElementById(id);
+let currentEvent="",currentLanguage="English",currentStory="",isSpeaking=false;
+
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setStatus(msg,loading=false,error=false){
+$("status").innerHTML=(loading?'<span class="loader"></span>':"")+(error?'<span class="error">⚠ '+escapeHtml(msg)+'</span>':msg);
+}
+function setEvent(v){$("event").value=v;investigate()}
+function updateStep(n,p){
+for(let i=1;i<=4;i++){
+$("step"+i).classList.toggle("active",i===n);
+$("step"+i).classList.toggle("done",i<n);
+}
+$("progressFill").style.width=p+"%";
+}
+
+async function api(path,payload){
+const response=await fetch(API_BASE+path,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+let data;
+try{data=await response.json()}catch(e){throw Error("Backend returned an unreadable response.")}
+if(!response.ok)throw Error(data.error||"Request failed: "+response.status);
+return data;
+}
+
+async function checkBackend(){
+try{
+const r=await fetch(API_BASE+"/api/health");
+if(!r.ok)throw Error();
+const d=await r.json();
+if(d.status!=="healthy")throw Error();
+$("systemStatus").textContent=d.ai_configured?"● AI SYSTEM ONLINE":"● BACKEND ONLINE";
+$("systemStatus").style.color=d.ai_configured?"var(--green)":"#ffd27d";
+}catch(e){
+$("systemStatus").textContent="● CONNECTION ISSUE";
+$("systemStatus").style.color="#ff9d9d";
+}
+}
+
+async function investigate(){
+const event=$("event").value.trim();
+currentLanguage=$("language").value;
+if(!event){setStatus("Please enter a historical event.",false,true);return}
+stopStory();
+currentEvent=event;
+$("results").style.display="none";
+$("investigationSteps").style.display="block";
+$("searchBtn").disabled=true;
+$("answer").style.display="none";
+updateStep(1,10);
+setStatus("Zayra is searching historical records...",true);
+
+try{
+const research=await api("/api/research",{event});
+if(!research.success||!research.sources?.length)throw Error("No usable source pages were extracted. Try another event.");
+
+updateStep(2,45);
+setStatus("Found "+research.source_count+" sources. Qwen is examining evidence...",true);
+updateStep(3,65);
+
+const question="Create a complete, engaging historical investigation of this event. Explain its background, chronological sequence, key people, impact, important evidence, compare different source accounts, identify disagreements and separate established facts from uncertain claims. Use only the supplied source evidence. Include an interesting discovery if supported. Write in "+currentLanguage+". Use clear headings and cite source titles inline.";
+
+const result=await api("/api/ask",{
+event:event,
+question:question,
+language:currentLanguage
+});
+if(!result.success||!result.answer)throw Error("AI did not return an answer.");
+
+updateStep(4,100);
+currentStory=result.answer;
+$("resultTitle").textContent=event;
+$("story").textContent=currentStory;
+$("factText").textContent=extractFact(currentStory);
+$("factTitle").textContent=currentLanguage==="Hindi"?"एक दिलचस्प खोज":"A detail worth discovering";
+
+$("sources").innerHTML=research.sources.map((s,i)=>`
+<div class="source">
+<div class="num">${String(i+1).padStart(2,"0")}</div>
+<div>
+<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)} ↗</a>
+<p>Retrieved webpage · Open the original source to inspect its evidence.</p>
+</div>
+</div>`).join("");
+
+$("results").style.display="block";
+$("investigationSteps").style.display="none";
+$("voiceStatus").textContent="Zayra is ready to tell your story.";
+setStatus("✦ Investigation complete — "+research.source_count+" sources retrieved and "+result.evidence_used+" evidence passages used.");
+$("results").scrollIntoView({behavior:"smooth"});
+
+}catch(error){
+$("investigationSteps").style.display="none";
+setStatus(error.message||"Something went wrong. Please try again.",false,true);
+}finally{
+$("searchBtn").disabled=false;
+}
+}
+
+function extractFact(text){
+const lines=text.split(/\n+/).map(x=>x.trim()).filter(x=>x&&!x.startsWith("#"));
+const candidate=lines.find(x=>/did you know|surprising|lesser-known|interestingly|not widely known|रोचक|दिलचस्प|कम ज्ञात/i.test(x));
+return candidate?candidate.replace(/^[-*# ]+/,""):lines.slice(-2).join(" ").slice(0,650)||"Explore the linked sources to discover more details.";
+}
+
+async function askZayra(){
+const question=$("question").value.trim();
+if(!question){$("answer").textContent="Please enter a question.";$("answer").style.display="block";return}
+const button=$("askBtn");
+button.disabled=true;
+button.textContent="Thinking...";
+$("answer").style.display="block";
+$("answer").textContent="Zayra is checking the retrieved evidence...";
+try{
+const result=await api("/api/ask",{event:currentEvent,question:question,language:currentLanguage});
+$("answer").textContent=result.answer||"No answer returned.";
+}catch(e){
+$("answer").textContent="Unable to answer: "+e.message;
+}finally{
+button.disabled=false;
+button.textContent="Ask Zayra";
+}
+}
+
+function speakStory(){
+if(!currentStory){setStatus("First investigate a historical event.");return}
+if(!("speechSynthesis"in window)){setStatus("Your browser does not support speech narration.",false,true);return}
+speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(currentStory.slice(0,12000));
+utterance.lang=currentLanguage==="Hindi"?"hi-IN":"en-IN";
+utterance.rate=.94;
+utterance.pitch=1.07;
+utterance.volume=1;
+const voices=speechSynthesis.getVoices();
+const voice=currentLanguage==="Hindi"
+?voices.find(v=>v.lang.toLowerCase().startsWith("hi"))
+:(voices.find(v=>v.lang.toLowerCase()==="en-in")||voices.find(v=>v.lang.toLowerCase().startsWith("en")));
+if(voice)utterance.voice=voice;
+utterance.onstart=()=>{
+$("avatar").classList.add("speaking");
+$("voiceStatus").textContent="Zayra is telling your historical story...";
+isSpeaking=true;
+};
+utterance.onend=finishSpeech;
+utterance.onerror=finishSpeech;
+speechSynthesis.speak(utterance);
+}
+function finishSpeech(){
+isSpeaking=false;
+$("avatar").classList.remove("speaking");
+$("voiceStatus").textContent="Narration complete. Ready for another journey.";
+}
+function stopStory(){
+if("speechSynthesis"in window)speechSynthesis.cancel();
+finishSpeech();
+}
+
+$("question").addEventListener("keydown",e=>{if(e.key==="Enter")askZayra()});
+$("event").addEventListener("keydown",e=>{if(e.key==="Enter")investigate()});
+checkBackend();
+</script>
+</body>
+</html>
